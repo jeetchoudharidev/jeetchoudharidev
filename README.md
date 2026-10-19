@@ -9,7 +9,6 @@
 
 <br/>
 
-![Profile Views](https://komarev.com/ghpvc/?username=jeetchoudharidev&style=flat-square&color=7c3aed)
 ![GitHub followers](https://img.shields.io/github/followers/jeetchoudharidev?style=flat-square&logo=github&label=Followers)
 ![GitHub stars](https://img.shields.io/github/stars/jeetchoudharidev?style=flat-square&logo=github&label=Stars)
 
