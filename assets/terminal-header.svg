@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#020705"/><stop offset="1" stop-color="#071a12"/></linearGradient><linearGradient id="green"><stop stop-color="#00f58a"/><stop offset="1" stop-color="#00d9ff"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#0b5737" stroke-opacity=".35"/></pattern><filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1200" height="390" rx="22" fill="url(#bg)"/><rect width="1200" height="390" rx="22" fill="url(#grid)"/><rect x="3" y="3" width="1194" height="384" rx="20" fill="none" stroke="url(#green)" stroke-width="3"/>
+<circle cx="42" cy="38" r="9" fill="#ff5f57"/><circle cx="72" cy="38" r="9" fill="#febc2e"/><circle cx="102" cy="38" r="9" fill="#28c840"/>
+<text x="140" y="47" fill="#00f58a" font-family="monospace" font-size="25" font-weight="bold">$ whoami</text>
+<g opacity=".5" stroke="#00f58a" fill="none"><path d="M850 60h270M850 75h200M850 90h240M850 105h170" stroke-width="2"/><path d="M900 52v72M950 52v72M1000 52v72M1050 52v72M1100 52v72" stroke-opacity=".3"/></g>
+<text x="600" y="155" text-anchor="middle" fill="#00f58a" filter="url(#glow)" font-family="monospace" font-size="66" font-weight="bold" letter-spacing="3">JEET CHOUDHARI</text>
+<text x="600" y="202" text-anchor="middle" fill="#80f7e2" font-family="monospace" font-size="23" font-weight="bold">DEVELOPER • AI / RAG EXPLORER • BUILDER</text>
+<rect x="70" y="238" width="1060" height="105" rx="12" fill="#020806" stroke="#00f58a" stroke-width="2"/>
+<text x="100" y="278" fill="#e5fff2" font-family="monospace" font-size="22">&gt; booting_profile.exe</text><text x="100" y="312" fill="#e5fff2" font-family="monospace" font-size="22">&gt; loading_skills...</text>
+<rect x="385" y="293" width="260" height="19" rx="4" fill="#0c281b" stroke="#00f58a"/><rect x="389" y="297" width="188" height="11" rx="2" fill="#00f58a"/>
+<text x="675" y="312" fill="#00d9ff" font-family="monospace" font-size="19">72%</text><text x="790" y="278" fill="#00f58a" font-family="monospace" font-size="21" font-weight="bold">STATUS: ONLINE</text><text x="790" y="312" fill="#80f7e2" font-family="monospace" font-size="17">FOCUS: BUILDING</text>
+<text x="600" y="370" text-anchor="middle" fill="#5a9d7c" font-family="monospace" font-size="13">root@jeet:~$ let's_build_something</text></svg>
