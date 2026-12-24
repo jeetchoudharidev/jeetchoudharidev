@@ -64,7 +64,104 @@ A project concept focused on helping teams search and review aircraft engine ins
 <sub>Synced from public GitHub repositories. This section refreshes automatically.</sub>
 
 <!-- PROJECTS:START -->
-_Projects will be populated automatically from GitHub._
+<table width="100%">
+<tr>
+<td width="50%" valign="top">
+
+### <a href="https://github.com/jeetchoudharidev/DSA-GPT">DSA-GPT</a>
+
+Explore the source code and project documentation.
+
+<sub><b>Python</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-12-16</sub>
+
+<a href="https://github.com/jeetchoudharidev/DSA-GPT">VIEW REPOSITORY →</a>
+
+</td>
+<td width="50%" valign="top">
+
+### <a href="https://github.com/jeetchoudharidev/wallet-risk-scorer">wallet-risk-scorer</a>
+
+AI/ML-Based Wallet Risk Scoring Engine
+
+<sub><b>Python</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-12-17</sub>
+
+<a href="https://github.com/jeetchoudharidev/wallet-risk-scorer">VIEW REPOSITORY →</a>
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### <a href="https://github.com/jeetchoudharidev/MuleTrace-India">MuleTrace-India</a>
+
+Explore the source code and project documentation.
+
+<sub><b>Multiple technologies</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-12-19</sub>
+
+<a href="https://github.com/jeetchoudharidev/MuleTrace-India">VIEW REPOSITORY →</a>
+
+</td>
+<td width="50%" valign="top">
+
+### <a href="https://github.com/jeetchoudharidev/cloud-incident-tracker">cloud-incident-tracker</a>
+
+Explore the source code and project documentation.
+
+<sub><b>JavaScript</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-12-21</sub>
+
+<a href="https://github.com/jeetchoudharidev/cloud-incident-tracker">VIEW REPOSITORY →</a>
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### <a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension">quick-comment-analyzer-chromeextension</a>
+
+Chrome extension
+
+<sub><b>HTML</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-11-02</sub>
+
+<a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension">VIEW REPOSITORY →</a>
+
+</td>
+<td width="50%" valign="top">
+
+### <a href="https://github.com/jeetchoudharidev/ComplianceAudito">ComplianceAudito</a>
+
+Explore the source code and project documentation.
+
+<sub><b>Python</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-05-17</sub>
+
+<a href="https://github.com/jeetchoudharidev/ComplianceAudito">VIEW REPOSITORY →</a>
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### <a href="https://github.com/jeetchoudharidev/doc-extracter">doc-extracter</a>
+
+extract information form the provided document
+
+<sub><b>Python</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-11-21</sub>
+
+<a href="https://github.com/jeetchoudharidev/doc-extracter">VIEW REPOSITORY →</a>
+
+</td>
+<td width="50%" valign="top">
+
+### <a href="https://github.com/jeetchoudharidev/lab_ai_practical">lab_ai_practical</a>
+
+lab-practicals
+
+<sub><b>Python</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-11-01</sub>
+
+<a href="https://github.com/jeetchoudharidev/lab_ai_practical">VIEW REPOSITORY →</a>
+
+</td>
+</tr>
+</table>
 <!-- PROJECTS:END -->
 
 ## <span style="color:#00f58a">// TECH_STACK</span>
