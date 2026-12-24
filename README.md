@@ -156,7 +156,6 @@ extract information form the provided document
 
 <img src="https://img.shields.io/badge/AI%20%2F%20ML-EXPLORING-00F58A?style=for-the-badge&labelColor=07130d" alt="AI and ML" />
 <img src="https://img.shields.io/badge/RAG-BUILDING-00D9FF?style=for-the-badge&labelColor=07130d" alt="RAG" />
-<img src="https://img.shields.io/badge/AERONAUTICS-INTEREST-00F58A?style=for-the-badge&labelColor=07130d" alt="Aeronautics" />
 
 </div>
 
