@@ -70,13 +70,26 @@ A project concept focused on helping teams search and review aircraft engine ins
 
 ### <a href="https://github.com/jeetchoudharidev/DSA-GPT">DSA-GPT</a>
 
-Explore the source code and project documentation.
+A Python and PyTorch DSA assistant featuring a from-scratch Transformer, QLoRA fine-tuned coding model, and compiler-verified C++17 solutions.
 
 <sub><b>Python</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-12-16</sub>
 
 <a href="https://github.com/jeetchoudharidev/DSA-GPT">VIEW REPOSITORY →</a>
 
 </td>
+<td width="50%" valign="top">
+
+### <a href="https://github.com/jeetchoudharidev/OceanWatch">OceanWatch</a>
+
+Maritime oil-spill detection and vessel attribution for Indian waters using SAR imagery, drift modelling, vessel data, and evidence-aware incident analysis.
+
+<sub><b>Multiple technologies</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-09-24</sub>
+
+<a href="https://github.com/jeetchoudharidev/OceanWatch">VIEW REPOSITORY →</a>
+
+</td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### <a href="https://github.com/jeetchoudharidev/wallet-risk-scorer">wallet-risk-scorer</a>
@@ -88,32 +101,30 @@ AI/ML-Based Wallet Risk Scoring Engine
 <a href="https://github.com/jeetchoudharidev/wallet-risk-scorer">VIEW REPOSITORY →</a>
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### <a href="https://github.com/jeetchoudharidev/MuleTrace-India">MuleTrace-India</a>
 
-Explore the source code and project documentation.
+An India-focused project exploring mule-account tracing and financial-crime intelligence.
 
 <sub><b>Multiple technologies</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-12-19</sub>
 
 <a href="https://github.com/jeetchoudharidev/MuleTrace-India">VIEW REPOSITORY →</a>
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### <a href="https://github.com/jeetchoudharidev/cloud-incident-tracker">cloud-incident-tracker</a>
 
-Explore the source code and project documentation.
+A MERN incident-management dashboard for outages, severity filtering, service health, and incident lifecycle workflows.
 
 <sub><b>JavaScript</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-12-21</sub>
 
 <a href="https://github.com/jeetchoudharidev/cloud-incident-tracker">VIEW REPOSITORY →</a>
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### <a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension">quick-comment-analyzer-chromeextension</a>
@@ -125,19 +136,19 @@ Chrome extension
 <a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension">VIEW REPOSITORY →</a>
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### <a href="https://github.com/jeetchoudharidev/ComplianceAudito">ComplianceAudito</a>
 
-Explore the source code and project documentation.
+An OpenEnv document-auditing environment for GDPR/CCPA compliance, with clause review actions and evaluation graders.
 
 <sub><b>Python</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-05-17</sub>
 
 <a href="https://github.com/jeetchoudharidev/ComplianceAudito">VIEW REPOSITORY →</a>
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### <a href="https://github.com/jeetchoudharidev/doc-extracter">doc-extracter</a>
@@ -147,17 +158,6 @@ extract information form the provided document
 <sub><b>Python</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-11-21</sub>
 
 <a href="https://github.com/jeetchoudharidev/doc-extracter">VIEW REPOSITORY →</a>
-
-</td>
-<td width="50%" valign="top">
-
-### <a href="https://github.com/jeetchoudharidev/lab_ai_practical">lab_ai_practical</a>
-
-lab-practicals
-
-<sub><b>Python</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-11-01</sub>
-
-<a href="https://github.com/jeetchoudharidev/lab_ai_practical">VIEW REPOSITORY →</a>
 
 </td>
 </tr>
