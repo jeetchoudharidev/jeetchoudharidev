@@ -1,4 +1,5 @@
 name: Update profile README
+
 on:
   workflow_dispatch:
   schedule:
@@ -8,24 +9,29 @@ on:
     paths:
       - "scripts/update_readme.py"
       - ".github/workflows/update-profile-readme.yml"
+
 permissions:
   contents: write
+
 concurrency:
   group: profile-readme-update
   cancel-in-progress: true
+
 jobs:
   update-readme:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Check out profile repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.x"
       - name: Refresh project cards
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/update_readme.py
-      - name: Commit README if changed
+      - name: Commit generated README changes
         run: |
           if [[ -n "$(git status --porcelain README.md)" ]]; then
             git config user.name "github-actions[bot]"
