@@ -1,41 +1,109 @@
 #!/usr/bin/env python3
-import json, os, re, urllib.request
-USER = "jeetchoudharidev"
+"""Update the profile README project cards from live public GitHub repositories."""
+import html
+import json
+import os
+import re
+import urllib.request
+
+USERNAME = "jeetchoudharidev"
 README = "README.md"
-START, END = "<!-- PROJECTS:START -->", "<!-- PROJECTS:END -->"
-PRIORITY = ["DSA-GPT","document-copilot","OceanWatch","wallet-risk-scorer","cloud-incident-tracker","quick-comment-analyzer-chromeextension","ComplianceAudito","Farmmate"]
+START = "<!-- PROJECTS:START -->"
+END = "<!-- PROJECTS:END -->"
+PRIORITY = [
+    "DSA-GPT",
+    "document-copilot",
+    "OceanWatch",
+    "wallet-risk-scorer",
+    "MuleTrace-India",
+    "cloud-incident-tracker",
+    "quick-comment-analyzer-chromeextension",
+    "ComplianceAudito",
+]
 MAX_PROJECTS = 8
 
-def fetch_repos():
-    headers = {"Accept":"application/vnd.github+json","User-Agent":"profile-readme-updater"}
+
+def get_repositories():
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "jeet-profile-readme-updater",
+    }
     token = os.getenv("GITHUB_TOKEN")
-    if token: headers["Authorization"] = "Bearer " + token
-    req = urllib.request.Request(f"https://api.github.com/users/{USER}/repos?per_page=100&sort=updated", headers=headers)
-    with urllib.request.urlopen(req, timeout=30) as response: return json.loads(response.read())
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    url = f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=updated"
+    request = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def card(repo):
+    name = html.escape(repo["name"])
+    url = html.escape(repo["html_url"], quote=True)
+    description = html.escape(repo.get("description") or "Explore the source code and project documentation.")
+    language = html.escape(repo.get("language") or "Multiple technologies")
+    pushed = (repo.get("pushed_at") or "")[:10] or "N/A"
+    stars = repo.get("stargazers_count", 0)
+    return f"""<td width="50%" valign="top">
+
+### <a href="{url}">{name}</a>
+
+{description}
+
+<sub><b>{language}</b> &nbsp;·&nbsp; ★ {stars} &nbsp;·&nbsp; Updated {pushed}</sub>
+
+<a href="{url}">VIEW REPOSITORY →</a>
+
+</td>"""
+
+
+def render(repositories):
+    by_name = {repo["name"]: repo for repo in repositories}
+    selected = []
+    for name in PRIORITY:
+        repo = by_name.get(name)
+        if repo and not repo.get("archived") and repo.get("size", 0) > 0 and not repo.get("fork"):
+            selected.append(repo)
+
+    for repo in repositories:
+        if len(selected) >= MAX_PROJECTS:
+            break
+        if (repo["name"] == USERNAME or repo.get("archived") or repo.get("fork")
+                or repo.get("size", 0) == 0 or repo in selected):
+            continue
+        selected.append(repo)
+
+    rows = []
+    for index in range(0, min(len(selected), MAX_PROJECTS), 2):
+        left = card(selected[index])
+        right = card(selected[index + 1]) if index + 1 < len(selected) else '<td width="50%"></td>'
+        rows.append("<tr>\n" + left + "\n" + right + "\n</tr>")
+    if not rows:
+        return "_No public repositories are available yet._"
+    return '<table width="100%">\n' + "\n".join(rows) + "\n</table>"
+
 
 def main():
-    with open(README, encoding="utf-8") as f: text = f.read()
-    if START not in text or END not in text: raise SystemExit("README markers missing; aborting.")
-    repos = fetch_repos()
-    by_name = {r["name"]:r for r in repos}
-    chosen = [by_name[n] for n in PRIORITY if n in by_name and not by_name[n].get("archived") and by_name[n].get("size",0)>0]
-    for r in repos:
-        if len(chosen)>=MAX_PROJECTS: break
-        if r["name"]==USER or r.get("archived") or r.get("fork") or r.get("size",0)==0 or r in chosen: continue
-        chosen.append(r)
-    cards=[]
-    for r in chosen[:MAX_PROJECTS]:
-        name = r["name"].replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
-        desc = (r.get("description") or "No repository description added yet.").replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
-        lang = r.get("language") or "Not specified"
-        cards.append(f'<td width="50%" valign="top">\n<h3><a href="{r["html_url"]}">{name}</a></h3>\n<p>{desc}</p>\n<sub>{lang} · ★ {r.get("stargazers_count",0)} · Updated {str(r.get("pushed_at",""))[:10]}</sub><br/><a href="{r["html_url"]}">VIEW REPOSITORY →</a></td>')
-    rows=[]
-    for i in range(0,len(cards),2):
-        rows.append("<tr>\n"+cards[i]+("\n"+cards[i+1] if i+1<len(cards) else '<td width="50%"></td>')+"\n</tr>")
-    section="<table>\n"+"\n".join(rows)+"\n</table>" if rows else "_No public repositories found._"
-    updated=re.sub(re.escape(START)+r".*?"+re.escape(END),START+"\n"+section+"\n"+END,text,count=1,flags=re.S)
-    if updated != text:
-        with open(README,"w",encoding="utf-8") as f: f.write(updated)
-        print("Profile projects refreshed.")
-    else: print("README already current.")
-if __name__=="__main__": main()
+    with open(README, "r", encoding="utf-8") as file:
+        content = file.read()
+    if START not in content or END not in content:
+        raise SystemExit("Project markers are missing; refusing to modify README.")
+    projects = render(get_repositories())
+    updated = re.sub(
+        re.escape(START) + r".*?" + re.escape(END),
+        START + "\n" + projects + "\n" + END,
+        content,
+        count=1,
+        flags=re.S,
+    )
+    if updated != content:
+        with open(README, "w", encoding="utf-8") as file:
+            file.write(updated)
+        print("README project section refreshed.")
+    else:
+        print("README already up to date.")
+
+
+if __name__ == "__main__":
+    main()
