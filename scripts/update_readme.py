@@ -21,6 +21,16 @@ PRIORITY = [
     "ComplianceAudito",
 ]
 MAX_PROJECTS = 8
+DESCRIPTIONS = {
+    "DSA-GPT": "A Python and PyTorch DSA assistant featuring a from-scratch Transformer, QLoRA fine-tuned coding model, and compiler-verified C++17 solutions.",
+    "document-copilot": "A document Q&A assistant that gives analysts sourced, citable answers using FastAPI, React, Supabase pgvector, Postgres full-text search, and OpenAI.",
+    "OceanWatch": "Maritime oil-spill detection and vessel attribution for Indian waters using SAR imagery, drift modelling, vessel data, and evidence-aware incident analysis.",
+    "wallet-risk-scorer": "An AI/ML wallet-risk scoring engine with graph features, model benchmarking, calibration, explainability, and a FastAPI service.",
+    "MuleTrace-India": "An India-focused project exploring mule-account tracing and financial-crime intelligence.",
+    "cloud-incident-tracker": "A MERN incident-management dashboard for outages, severity filtering, service health, and incident lifecycle workflows.",
+    "quick-comment-analyzer-chromeextension": "A Chrome extension that analyzes selected webpage text and returns sentiment labels, star ratings, and model confidence using a hosted Flask API.",
+    "ComplianceAudito": "An OpenEnv document-auditing environment for GDPR/CCPA compliance, with clause review actions and evaluation graders.",
+}
 
 
 def get_repositories():
@@ -41,7 +51,7 @@ def get_repositories():
 def card(repo):
     name = html.escape(repo["name"])
     url = html.escape(repo["html_url"], quote=True)
-    description = html.escape(repo.get("description") or "Explore the source code and project documentation.")
+    description = html.escape(repo.get("description") or DESCRIPTIONS.get(repo["name"]) or "Explore the source code and project documentation.")
     language = html.escape(repo.get("language") or "Multiple technologies")
     pushed = (repo.get("pushed_at") or "")[:10] or "N/A"
     stars = repo.get("stargazers_count", 0)
@@ -63,7 +73,7 @@ def render(repositories):
     selected = []
     for name in PRIORITY:
         repo = by_name.get(name)
-        if repo and not repo.get("archived") and repo.get("size", 0) > 0 and not repo.get("fork"):
+        if repo and not repo.get("archived") and repo.get("size", 0) > 0:
             selected.append(repo)
 
     for repo in repositories:
