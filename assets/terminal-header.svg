@@ -1,41 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="380" viewBox="0 0 1500 380">
-<defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#020604"/><stop offset=".55" stop-color="#04130c"/><stop offset="1" stop-color="#020806"/></linearGradient>
- <linearGradient id="neon"><stop stop-color="#00f58a"/><stop offset="1" stop-color="#00d9ff"/></linearGradient>
- <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#00a85d" stroke-opacity=".22" stroke-width="1"/></pattern>
- <filter id="glow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<rect width="1500" height="380" rx="22" fill="url(#bg)"/><rect width="1500" height="380" rx="22" fill="url(#grid)"/>
-<rect x="3" y="3" width="1494" height="374" rx="20" fill="none" stroke="url(#neon)" stroke-width="3"/>
-<circle cx="38" cy="35" r="9" fill="#ff5f57"/><circle cx="68" cy="35" r="9" fill="#febc2e"/><circle cx="98" cy="35" r="9" fill="#28c840"/>
-<text x="135" y="44" fill="#00f58a" font-family="monospace" font-size="24" font-weight="bold">$ whoami</text>
-<!-- compact friendly robot mascot -->
-<g transform="translate(95 94)" filter="url(#glow)" stroke="#00f58a" stroke-width="7" stroke-linejoin="round">
- <path d="M75 52 Q75 12 130 12 Q185 12 185 52 L185 128 Q185 158 155 158 L105 158 Q75 158 75 128Z" fill="#9bd8c7"/>
- <rect x="91" y="48" width="78" height="61" rx="19" fill="#03110b" stroke="#66f7c0" stroke-width="5"/>
- <ellipse cx="112" cy="78" rx="8" ry="12" fill="#00f58a" stroke="none"/><ellipse cx="148" cy="78" rx="8" ry="12" fill="#00f58a" stroke="none"/>
- <path d="M128 10V-2M117 -2H139" fill="none" stroke="#00f58a" stroke-width="6"/>
- <path d="M76 72H57Q43 72 43 88V104Q43 119 59 119H77M184 72H201Q216 72 216 88V104Q216 119 201 119H184" fill="#5caa99"/>
- <path d="M91 158L77 185Q71 204 93 210H168Q190 204 183 185L169 158" fill="#4d9d88"/>
- <path d="M101 171H158L166 197H93Z" fill="#07150e" stroke="#00d9ff" stroke-width="4"/>
- <path d="M119 183H145" stroke="#00f58a" stroke-width="5"/>
-</g>
-<!-- laptop -->
-<g transform="translate(110 290)" stroke="#00f58a" stroke-width="5" stroke-linejoin="round">
- <path d="M0 0H210L226 53H-18Z" fill="#07130d"/><path d="M24 8H187V42H24Z" fill="#03100a" stroke="#00d9ff" stroke-width="2"/>
- <path d="M88 18l-15 10 15 10M116 18l15 10-15 10" fill="none" stroke="#00f58a" stroke-width="4"/>
-</g>
-<text x="390" y="145" fill="#00f58a" filter="url(#glow)" font-family="monospace" font-size="72" font-weight="bold" letter-spacing="3">JEET CHOUDHARI</text>
-<text x="395" y="190" fill="#80f7e2" font-family="monospace" font-size="24" font-weight="bold">Developer  •  AI/RAG Explorer  •  Aeronautics Enthusiast</text>
-<text x="395" y="245" fill="#e5fff2" font-family="monospace" font-size="24">&gt; booting_profile.exe</text>
-<text x="395" y="281" fill="#e5fff2" font-family="monospace" font-size="24">&gt; loading_skills...</text>
-<rect x="680" y="262" width="210" height="20" rx="4" fill="#092417" stroke="#00f58a" stroke-width="2"/>
-<rect x="685" y="267" width="155" height="10" rx="2" fill="#00f58a"/>
-<text x="908" y="281" fill="#00d9ff" font-family="monospace" font-size="21">74%</text>
-<text x="395" y="318" fill="#e5fff2" font-family="monospace" font-size="24">&gt; system_status: </text><text x="625" y="318" fill="#00f58a" font-family="monospace" font-size="24" font-weight="bold">ONLINE</text>
-<rect x="1110" y="152" width="330" height="150" rx="14" fill="#020806" stroke="#00f58a" stroke-width="3"/>
-<text x="1135" y="190" fill="#e5fff2" font-family="monospace" font-size="21">USER: </text><text x="1245" y="190" fill="#00f58a" font-family="monospace" font-size="21" font-weight="bold">JEET</text>
-<text x="1135" y="225" fill="#e5fff2" font-family="monospace" font-size="21">FOCUS: </text><text x="1245" y="225" fill="#00f58a" font-family="monospace" font-size="21" font-weight="bold">AI + RAG</text>
-<text x="1135" y="260" fill="#e5fff2" font-family="monospace" font-size="21">DOMAIN: </text><text x="1245" y="260" fill="#00f58a" font-family="monospace" font-size="21" font-weight="bold">AERO</text>
-<text x="1135" y="287" fill="#e5fff2" font-family="monospace" font-size="21">STATUS: </text><text x="1245" y="287" fill="#00f58a" font-family="monospace" font-size="21" font-weight="bold">BUILDING</text>
-</svg>
+<div align="center">
+  <img src="./banner.svg" alt="Jeet Choudhari Terminal Banner" width="100%" />
+</div>
+
+<br />
+
+<div align="center">
+  <a href="https://github.com/jeetchoudhari84">
+    <img src="https://img.shields.io/badge/GitHub-@jeetchoudhari84-050c09?style=for-the-badge&logo=github&logoColor=00ff88&labelColor=0a1c15" />
+  </a>
+  <a href="https://linkedin.com/in/your-linkedin">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-050c09?style=for-the-badge&logo=linkedin&logoColor=00e5ff&labelColor=0a1c15" />
+  </a>
+  <a href="https://youtube.com/@your-channel">
+    <img src="https://img.shields.io/badge/YouTube-Tech%20Explainers-050c09?style=for-the-badge&logo=youtube&logoColor=00ff88&labelColor=0a1c15" />
+  </a>
+  <a href="mailto:your.email@example.com">
+    <img src="https://img.shields.io/badge/Email-Ping%20Me-050c09?style=for-the-badge&logo=gmail&logoColor=00e5ff&labelColor=0a1c15" />
+  </a>
+</div>
+
+---
+
+### `$ cat about.json`
+
+```json
+{
+  "name": "Jeet Choudhari",
+  "handle": "@jeetchoudhari84",
+  "education": "B.Tech in Computer Science & Engineering",
+  "core_focus": [
+    "Applied Machine Learning & LLM Agents",
+    "Computer Vision & Edge AI Hardware (Raspberry Pi 5)",
+    "Scalable Backend APIs & System Design"
+  ],
+  "currently_building": [
+    "ML-powered Crypto Fund-Flow Tracing & Fraud Detection",
+    "Offline-First Voice & Vision AI Field Copilots",
+    "Bite-sized ML & System Design Visual Explainers"
+  ],
+  "open_to": "SWE / AI-ML Internships, Hackathons & High-Impact Collabs"
+}
