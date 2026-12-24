@@ -207,13 +207,13 @@
 
   <g class="mono" font-size="12">
     <text x="736" y="113" fill="#6ee7b7">USER</text>
-    <text x="808" y="113" fill="#00ff88" font-weight="700">@jeetchoudhari84</text>
+    <text x="808" y="113" fill="#00ff88" font-weight="700">@jeetchoudharidev</text>
 
     <text x="736" y="137" fill="#6ee7b7">FOCUS</text>
     <text x="808" y="137" fill="#e2f8ef">AI / ML • LLMs</text>
 
     <text x="736" y="161" fill="#6ee7b7">STACK</text>
-    <text x="808" y="161" fill="#e2f8ef">Python • FastAPI</text>
+    <text x="808" y="161" fill="#e2f8ef">Python • FastAPI • C++</text>
 
     <text x="736" y="185" fill="#6ee7b7">EDGE</text>
     <text x="808" y="185" fill="#e2f8ef">YOLO • RPi5 • CV</text>
