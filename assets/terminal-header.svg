@@ -6,7 +6,231 @@
 <br />
 
 <!-- ==================== DYNAMIC TYPING SUBTITLE ==================== -->
-<div align="center">
+<div align="center"><svg width="1000" height="260" viewBox="0 0 1000 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#00ff88" stroke-width="0.6" opacity="0.07" />
+    </pattern>
+
+    <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <radialGradient id="botAmbient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00ff88" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#00ff88" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="botMetal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a2f" />
+      <stop offset="100%" stop-color="#0b1712" />
+    </linearGradient>
+
+    <linearGradient id="visorGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071510" />
+      <stop offset="100%" stop-color="#020705" />
+    </linearGradient>
+
+    <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00ff88" />
+      <stop offset="100%" stop-color="#00e5ff" />
+    </linearGradient>
+
+    <linearGradient id="lineFade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00ff88" stop-opacity="0.9" />
+      <stop offset="60%" stop-color="#00e5ff" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0" />
+    </linearGradient>
+
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace; }
+
+      .bot-float {
+        animation: float 3.4s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-4.5px); }
+      }
+
+      .eye-blink {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: blink 4.8s infinite;
+      }
+      @keyframes blink {
+        0%, 92%, 100% { transform: scaleY(1); }
+        96% { transform: scaleY(0.12); }
+      }
+
+      .pulse {
+        animation: pulse 2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+
+      .cursor {
+        animation: blinkCursor 1s step-end infinite;
+      }
+      @keyframes blinkCursor {
+        0%, 50% { opacity: 1; }
+        51%, 100% { opacity: 0; }
+      }
+
+      .progress-fill {
+        transform-box: fill-box;
+        transform-origin: left center;
+        animation: loadBar 1.8s ease-out forwards;
+      }
+      @keyframes loadBar {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+    </style>
+  </defs>
+
+  
+  <rect x="4" y="4" width="992" height="252" rx="14" fill="#050c09" stroke="#00ff88" stroke-width="2" />
+  <rect x="5" y="5" width="990" height="250" rx="13" fill="url(#grid)" />
+
+  
+  <circle cx="135" cy="148" r="105" fill="url(#botAmbient)" />
+
+  
+  <line x1="5" y1="42" x2="995" y2="42" stroke="#00ff88" stroke-width="1" opacity="0.22" />
+  <circle cx="28" cy="23" r="6" fill="#ff5f56" />
+  <circle cx="48" cy="23" r="6" fill="#ffbd2e" />
+  <circle cx="68" cy="23" r="6" fill="#27c93f" />
+  <text x="92" y="27" class="mono" font-size="13" font-weight="600" fill="#00ff88">$ whoami --verbose</text>
+  <text x="972" y="27" class="mono" font-size="11" fill="#467a63" text-anchor="end">zsh - 100x26</text>
+
+  
+  <g class="mono" font-size="10" fill="#00e5ff" opacity="0.55">
+    <text x="48" y="92" class="pulse">01</text>
+    <text x="206" y="84" class="pulse">&lt;/&gt;</text>
+    <circle cx="62" cy="142" r="2" fill="#00ff88" class="pulse" />
+    <circle cx="212" cy="146" r="2" fill="#00e5ff" class="pulse" />
+  </g>
+
+  
+  <g class="bot-float">
+    
+    <line x1="135" y1="74" x2="135" y2="57" stroke="#00ff88" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="135" cy="54" r="7.5" fill="#00e5ff" opacity="0.2" class="pulse" />
+    <circle cx="135" cy="54" r="4" fill="#00e5ff" filter="url(#softGlow)" />
+
+    
+    <rect x="78" y="90" width="14" height="30" rx="5" fill="#0e221a" stroke="#00ff88" stroke-width="1.6" />
+    <rect x="82" y="97" width="4" height="16" rx="2" fill="#00e5ff" opacity="0.85" />
+    <rect x="178" y="90" width="14" height="30" rx="5" fill="#0e221a" stroke="#00ff88" stroke-width="1.6" />
+    <rect x="184" y="97" width="4" height="16" rx="2" fill="#00e5ff" opacity="0.85" />
+
+    
+    <rect x="92" y="73" width="86" height="64" rx="19" fill="url(#botMetal)" stroke="#00ff88" stroke-width="2" filter="url(#softGlow)" />
+    <rect x="115" y="76" width="40" height="3.5" rx="1.75" fill="#00ff88" opacity="0.55" />
+
+    
+    <rect x="102" y="85" width="66" height="40" rx="11" fill="url(#visorGlass)" stroke="#00e5ff" stroke-width="1.3" opacity="0.9" />
+    <path d="M 108 92 L 122 92 L 114 102 L 106 102 Z" fill="#ffffff" opacity="0.09" />
+
+    
+    <g class="eye-blink">
+      <rect x="115" y="95" width="13" height="17" rx="5.5" fill="#00ff88" filter="url(#softGlow)" />
+      <circle cx="119.5" cy="99.5" r="2.2" fill="#e6fff5" />
+      <rect x="142" y="95" width="13" height="17" rx="5.5" fill="#00ff88" filter="url(#softGlow)" />
+      <circle cx="146.5" cy="99.5" r="2.2" fill="#e6fff5" />
+    </g>
+
+    
+    <path d="M 127 117 Q 135 121.5 143 117" fill="none" stroke="#00e5ff" stroke-width="1.6" stroke-linecap="round" opacity="0.85" />
+
+    
+    <rect x="125" y="137" width="20" height="10" rx="3" fill="#0b1a14" stroke="#00ff88" stroke-width="1.3" />
+    <line x1="127" y1="142" x2="143" y2="142" stroke="#00e5ff" stroke-width="1" opacity="0.6" />
+
+    
+    <path d="M 96 178 C 96 154, 108 147, 135 147 C 162 147, 174 154, 174 178 Z" fill="url(#botMetal)" stroke="#00ff88" stroke-width="1.8" />
+    <circle cx="135" cy="163" r="6.5" fill="#04110c" stroke="#00e5ff" stroke-width="1.4" />
+    <circle cx="135" cy="163" r="3" fill="#00ff88" filter="url(#softGlow)" class="pulse" />
+
+    
+    <rect x="81" y="172" width="19" height="11" rx="5" fill="#132c22" stroke="#00ff88" stroke-width="1.5" />
+    <rect x="170" y="172" width="19" height="11" rx="5" fill="#132c22" stroke="#00ff88" stroke-width="1.5" />
+  </g>
+
+  
+  <path d="M 70 179 L 200 179 L 216 232 L 54 232 Z" fill="#08140f" stroke="#00ff88" stroke-width="2" stroke-linejoin="round" />
+  <path d="M 81 187 L 189 187 L 200 222 L 70 222 Z" fill="#030907" stroke="#00e5ff" stroke-width="1.2" opacity="0.8" />
+  <text x="135" y="210" class="mono" font-size="18" font-weight="700" text-anchor="middle" filter="url(#softGlow)">
+    <tspan fill="#00ff88">&lt;</tspan><tspan fill="#00e5ff"> / </tspan><tspan fill="#00ff88">&gt;</tspan>
+  </text>
+  <rect x="46" y="232" width="178" height="5" rx="2.5" fill="url(#progressGrad)" opacity="0.9" />
+
+  
+  <text x="262" y="96" class="mono" font-size="38" font-weight="800" letter-spacing="2.2" fill="#00ff88" filter="url(#neonGlow)">JEET CHOUDHARI</text>
+  <text x="262" y="123" class="mono" font-size="13.5" font-weight="600" fill="#a7f3d0">AI/ML Engineer  •  Backend &amp; Edge AI  •  Tech Creator</text>
+  <rect x="262" y="136" width="420" height="1.5" fill="url(#lineFade)" />
+
+  <text x="262" y="164" class="mono" font-size="13.5">
+    <tspan fill="#00e5ff" font-weight="700">&gt; </tspan>
+    <tspan fill="#d1fae5">booting_profile.exe --mode=builder</tspan>
+  </text>
+
+  <text x="262" y="193" class="mono" font-size="13.5">
+    <tspan fill="#00e5ff" font-weight="700">&gt; </tspan>
+    <tspan fill="#d1fae5">loading_skills...</tspan>
+  </text>
+
+  <rect x="424" y="180" width="170" height="15" rx="4" fill="#071710" stroke="#00ff88" stroke-width="1.2" />
+  <rect x="427" y="183" width="146" height="9" rx="2.5" fill="url(#progressGrad)" class="progress-fill" />
+  <text x="604" y="193" class="mono" font-size="13.5" font-weight="700" fill="#00e5ff">88%</text>
+
+  <text x="262" y="222" class="mono" font-size="13.5">
+    <tspan fill="#00e5ff" font-weight="700">&gt; </tspan>
+    <tspan fill="#d1fae5">system_status: </tspan>
+    <tspan fill="#00ff88" font-weight="700" filter="url(#softGlow)">ONLINE</tspan>
+    <tspan fill="#6ee7b7"> // READY TO SHIP</tspan>
+  </text>
+  <rect x="594" y="210" width="8" height="14" rx="1.5" fill="#00ff88" class="cursor" />
+
+  
+  <rect x="722" y="62" width="250" height="174" rx="10" fill="#07140f" stroke="#00ff88" stroke-width="1.5" />
+  <line x1="722" y1="88" x2="972" y2="88" stroke="#00ff88" stroke-width="1" opacity="0.25" />
+  <text x="736" y="79" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.4" fill="#00e5ff">SYS.TELEMETRY</text>
+  <circle cx="955" cy="75" r="3.8" fill="#00ff88" class="pulse" />
+
+  <g class="mono" font-size="12">
+    <text x="736" y="113" fill="#6ee7b7">USER</text>
+    <text x="808" y="113" fill="#00ff88" font-weight="700">@jeetchoudhari84</text>
+
+    <text x="736" y="137" fill="#6ee7b7">FOCUS</text>
+    <text x="808" y="137" fill="#e2f8ef">AI / ML • LLMs</text>
+
+    <text x="736" y="161" fill="#6ee7b7">STACK</text>
+    <text x="808" y="161" fill="#e2f8ef">Python • FastAPI</text>
+
+    <text x="736" y="185" fill="#6ee7b7">EDGE</text>
+    <text x="808" y="185" fill="#e2f8ef">YOLO • RPi5 • CV</text>
+
+    <text x="736" y="209" fill="#6ee7b7">STATUS</text>
+    <circle cx="812" cy="205" r="3.5" fill="#00ff88" class="pulse" />
+    <text x="822" y="209" fill="#00ff88" font-weight="700">BUILDING</text>
+  </g>
+</svg>
   <a href="https://github.com/jeetchoudhari84">
     <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=2800&pause=900&color=00FF88&center=true&vCenter=true&width=760&lines=%3E+AI%2FML+%26+RAG+Systems+Builder;%3E+Computer+Vision+%26+Edge+AI+(YOLO+%2B+Raspberry+Pi+5);%3E+Scalable+Backend+%26+System+Design+Explorer;%3E+Aeronautics+%26+Autonomous+Systems+Enthusiast;%3E+Tech+Creator+%E2%80%94+Visualizing+ML+%26+System+Design" alt="Typing SVG" />
   </a>
