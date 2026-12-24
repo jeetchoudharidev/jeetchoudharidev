@@ -34,30 +34,12 @@ $ current_focus
 Artificial Intelligence • RAG • Intelligent Systems • Software Developer
 ```
 
-- Building practical AI applications and exploring Retrieval-Augmented Generation.
 - Interested in document intelligence, machine learning, computer vision, and full-stack development.
 - Exploring how AI can support technical documentation and inspection workflows.
 - Learning by building projects, solving DSA problems, and iterating on real software.
+- Building practical AI applications and exploring Retrieval-Augmented Generation.
 
 > "Build useful things. Understand how they work. Keep improving."
-
-## <span style="color:#00f58a">// FEATURED_BUILD</span>
-
-<table>
-<tr>
-<td width="100%" style="border:2px solid #00f58a; border-radius:12px; padding:16px;">
-
-### <span style="color:#00f58a">▸ AeroDocs AI</span> — RAG-powered aircraft inspection document assistant
-
-A project concept focused on helping teams search and review aircraft engine inspection documentation. The planned workflow retrieves relevant passages from technical manuals and inspection records, then produces source-grounded answers so reviewers can trace each response back to its document.
-
-**Core ideas:** Retrieval-Augmented Generation · Python · Embeddings · Vector Search · LLMs · Document Parsing
-
-<sub>Concept / work in progress — this is not represented as a completed public repository.</sub>
-
-</td>
-</tr>
-</table>
 
 ## <span style="color:#00f58a">// SELECTED_PROJECTS</span>
 
