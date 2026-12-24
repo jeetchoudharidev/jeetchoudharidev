@@ -31,7 +31,7 @@ $ location
 Pune, India
 
 $ current_focus
-Artificial Intelligence • RAG • Intelligent Systems • Aeronautics
+Artificial Intelligence • RAG • Intelligent Systems • Software Developer
 ```
 
 - Building practical AI applications and exploring Retrieval-Augmented Generation.
