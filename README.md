@@ -1,163 +1,112 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,45:312e81,100:06b6d4&height=190&section=header&text=JEET%20CHOUDHARI&fontSize=42&fontColor=ffffff&fontAlignY=36&desc=Building%20useful%20things%20with%20AI%20%7C%20ML%20%7C%20Code&descAlignY=58&descSize=16" width="100%" alt="Jeet Choudhari profile banner" />
-
-<a href="https://jeet-portfolio-ce8m.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-Visit%20website-7c3aed?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
-<a href="https://www.linkedin.com/in/jeet-choudhari-b6b346311/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-<a href="https://leetcode.com/u/jeetchoudhari18/"><img src="https://img.shields.io/badge/LeetCode-Practice-FFA116?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode" /></a>
-<a href="mailto:jeetmi9764@gmail.com"><img src="https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+<img src="assets/terminal-header.svg" width="100%" alt="Jeet Choudhari — neon green hacker terminal profile" />
 
 <br/>
 
-![GitHub followers](https://img.shields.io/github/followers/jeetchoudharidev?style=flat-square&logo=github&label=Followers)
-![GitHub stars](https://img.shields.io/github/stars/jeetchoudharidev?style=flat-square&logo=github&label=Stars)
+<a href="https://jeet-portfolio-ce8m.vercel.app/"><img src="https://img.shields.io/badge/PORTFOLIO-00F58A?style=for-the-badge&logo=vercel&logoColor=black" alt="Portfolio" /></a>
+<a href="https://www.linkedin.com/in/jeet-choudhari-b6b346311/"><img src="https://img.shields.io/badge/LINKEDIN-00D9FF?style=for-the-badge&logo=linkedin&logoColor=black" alt="LinkedIn" /></a>
+<a href="https://leetcode.com/u/jeetchoudhari18/"><img src="https://img.shields.io/badge/LEETCODE-00F58A?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode" /></a>
+<a href="mailto:jeetmi9764@gmail.com"><img src="https://img.shields.io/badge/EMAIL-00D9FF?style=for-the-badge&logo=gmail&logoColor=black" alt="Email" /></a>
+
+<br/><br/>
+
+<img src="https://komarev.com/ghpvc/?username=jeetchoudharidev&style=flat-square&color=00f58a&label=PROFILE+VISITS" alt="Profile visits" />
+<img src="https://img.shields.io/github/followers/jeetchoudharidev?style=flat-square&color=00d9ff&label=FOLLOWERS" alt="GitHub followers" />
 
 </div>
 
 ---
 
-## 👋 Hey, I'm Jeet
+## <span style="color:#00f58a">// ABOUT_ME</span>
 
-🎓 Computer Science student at **Dr. D. Y. Patil Institute of Technology, Pune**  
-🧠 Interested in **AI/ML, computer vision, intelligent systems, and full-stack development**  
-🌊 Building **Ocean Watch** — an oil-spill detection and vessel-attribution platform for Indian waters  
-🌱 Exploring the intersection of machine learning, real-world data, and software engineering  
-🤝 Open to collaborating on practical AI, open-source, and developer-tool projects
+```bash
+$ whoami
+Jeet Choudhari
 
-> *I like turning complex ideas into useful, thoughtful software — and learning by building.*
+$ role
+Developer • AI / RAG Explorer • Computer Science Student
 
----
+$ location
+Pune, India
 
-## 🚀 Featured Projects
+$ current_focus
+Artificial Intelligence • RAG • Intelligent Systems • Aeronautics
+```
+
+- Building practical AI applications and exploring Retrieval-Augmented Generation.
+- Interested in document intelligence, machine learning, computer vision, and full-stack development.
+- Exploring how AI can support technical documentation and inspection workflows.
+- Learning by building projects, solving DSA problems, and iterating on real software.
+
+> "Build useful things. Understand how they work. Keep improving."
+
+## <span style="color:#00f58a">// FEATURED_BUILD</span>
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="100%" style="border:2px solid #00f58a; border-radius:12px; padding:16px;">
 
-### 🌊 [Ocean Watch](https://github.com/jeetchoudharidev/OceanWatch)
-**Satellite-based maritime monitoring**
+### <span style="color:#00f58a">▸ AeroDocs AI</span> — RAG-powered aircraft inspection document assistant
 
-A platform focused on oil-spill detection and vessel attribution for Indian waters, combining SAR imagery, drift modelling, vessel data, and evidence-aware incident analysis.
+A project concept focused on helping teams search and review aircraft engine inspection documentation. The planned workflow retrieves relevant passages from technical manuals and inspection records, then produces source-grounded answers so reviewers can trace each response back to its document.
 
-**Focus:** Python · TypeScript · SAR · Geospatial data · ML
+**Core ideas:** Retrieval-Augmented Generation · Python · Embeddings · Vector Search · LLMs · Document Parsing
 
-[Open repository →](https://github.com/jeetchoudharidev/OceanWatch)
-
-</td>
-<td width="50%" valign="top">
-
-### 🌾 [Farmmate](https://github.com/jeetchoudharidev/Farmmate)
-**Technology for smarter agriculture**
-
-An agriculture-focused project exploring farmer support and climate-resilient workflows.
-
-**Focus:** Web development · Agriculture technology
-
-[Open repository →](https://github.com/jeetchoudharidev/Farmmate)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🖥️ [Jeet Portfolio](https://github.com/jeetchoudharidev/jeet-portfolio)
-**Personal portfolio & interactive experience**
-
-A responsive portfolio built with React, Vite, Tailwind CSS, and Framer Motion, with a focus on clean visual design and smooth transitions.
-
-**Focus:** React · TypeScript · Tailwind CSS · Framer Motion
-
-[Live website →](https://jeet-portfolio-ce8m.vercel.app/)
-
-</td>
-<td width="50%" valign="top">
-
-### 🎬 [Movie Recommendation System](https://github.com/jeetchoudharidev/RECOMMENDATION_SYS-ML)
-**Machine learning recommendations**
-
-A recommendation-system project exploring similarity-based suggestions and an interactive application workflow.
-
-**Focus:** Python · Machine Learning · Data Processing
-
-[Open repository →](https://github.com/jeetchoudharidev/RECOMMENDATION_SYS-ML)
+<sub>Concept / work in progress — this is not represented as a completed public repository.</sub>
 
 </td>
 </tr>
 </table>
 
-<p align="center">
-  <a href="https://github.com/jeetchoudharidev?tab=repositories"><img src="https://img.shields.io/badge/Explore%20all%20repositories-181717?style=for-the-badge&logo=github&logoColor=white" alt="Explore all repositories" /></a>
-</p>
+## <span style="color:#00f58a">// SELECTED_PROJECTS</span>
 
----
+<sub>Synced from public GitHub repositories. This section refreshes automatically.</sub>
 
-## 🧰 Tech Stack
+<!-- PROJECTS:START -->
+_Projects will be populated automatically from GitHub._
+<!-- PROJECTS:END -->
 
-### Languages
-<p>
-<img src="https://skillicons.dev/icons?i=python,cpp,java,javascript,typescript,html,css&theme=dark" alt="Python, C++, Java, JavaScript, TypeScript, HTML, CSS" />
-</p>
-
-### AI / ML & Computer Vision
-<p>
-<img src="https://skillicons.dev/icons?i=pytorch,tensorflow,sklearn,opencv&theme=dark" alt="PyTorch, TensorFlow, scikit-learn, OpenCV" />
-</p>
-
-### Web Development
-<p>
-<img src="https://skillicons.dev/icons?i=react,vite,tailwind,nodejs,express,flask&theme=dark" alt="React, Vite, Tailwind CSS, Node.js, Express, Flask" />
-</p>
-
-### Data, Databases & Developer Tools
-<p>
-<img src="https://skillicons.dev/icons?i=numpy,pandas,mysql,postgres,mongodb,redis,git,github,docker,linux,vscode&theme=dark" alt="NumPy, Pandas, MySQL, PostgreSQL, MongoDB, Redis, Git, GitHub, Docker, Linux, VS Code" />
-</p>
-
----
-
-## 📊 GitHub at a Glance
+## <span style="color:#00f58a">// TECH_STACK</span>
 
 <div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=jeetchoudharidev&show_icons=true&hide_border=true&rank_icon=github&theme=tokyonight&include_all_commits=true" alt="Jeet's GitHub statistics" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=jeetchoudharidev&layout=compact&hide_border=true&theme=tokyonight&langs_count=8" alt="Most used languages" />
+
+<img src="https://skillicons.dev/icons?i=cpp,python,js,ts,react,nodejs,html,css,git,github,vscode&theme=dark" alt="C++, Python, JavaScript, TypeScript, React, Node.js, HTML, CSS, Git, GitHub and VS Code" />
+
+<br/><br/>
+
+<img src="https://img.shields.io/badge/AI%20%2F%20ML-EXPLORING-00F58A?style=for-the-badge&labelColor=07130d" alt="AI and ML" />
+<img src="https://img.shields.io/badge/RAG-BUILDING-00D9FF?style=for-the-badge&labelColor=07130d" alt="RAG" />
+<img src="https://img.shields.io/badge/AERONAUTICS-INTEREST-00F58A?style=for-the-badge&labelColor=07130d" alt="Aeronautics" />
+
+</div>
+
+## <span style="color:#00f58a">// GITHUB_STATS</span>
+
+<div align="center">
+  <img height="165" src="https://github-readme-stats.vercel.app/api?username=jeetchoudharidev&show_icons=true&hide_border=true&bg_color=050a08&title_color=00f58a&icon_color=00d9ff&text_color=d8fbea&rank_icon=github" alt="GitHub statistics" />
+  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=jeetchoudharidev&layout=compact&hide_border=true&bg_color=050a08&title_color=00f58a&text_color=d8fbea" alt="Most used languages" />
   <br/>
-  <img width="90%" src="https://streak-stats.demolab.com?user=jeetchoudharidev&theme=tokyonight&hide_border=true" alt="GitHub contribution streak" />
+  <img width="90%" src="https://streak-stats.demolab.com?user=jeetchoudharidev&hide_border=true&background=050a08&ring=00f58a&fire=00d9ff&currStreakLabel=00f58a&sideLabels=d8fbea&dates=8aa89a&currStreakNum=d8fbea&sideNums=d8fbea" alt="GitHub contribution streak" />
 </div>
 
-<details>
-<summary><b>🗓️ Contribution graph</b></summary>
-<br/>
-<div align="center">
-  <img width="95%" src="https://github-readme-activity-graph.vercel.app/graph?username=jeetchoudharidev&theme=tokyo-night&hide_border=true&area=true" alt="GitHub contribution activity graph" />
-</div>
-</details>
+## <span style="color:#00f58a">// CURRENT_MISSION</span>
+
+- Strengthen problem-solving and software engineering fundamentals.
+- Build reliable RAG pipelines and document-intelligence applications.
+- Explore practical AI/ML and computer vision systems.
+- Ship projects, write clear documentation, and collaborate on useful ideas.
 
 ---
 
-## 🎯 Currently Exploring
-
-- Applied machine learning and computer vision
-- Satellite imagery, geospatial data, and environmental monitoring
-- Building full-stack applications with reliable data pipelines
-- Data structures, algorithms, and consistent problem-solving
-- Open-source collaboration and better software engineering practices
-
----
-
-## 🤝 Let's Connect
-
-Have an interesting project, an open-source idea, or an opportunity to build something meaningful? Let's talk.
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/jeet-choudhari-b6b346311/"><img src="https://img.shields.io/badge/LinkedIn-Let's%20connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="Connect on LinkedIn" /></a>
-  <a href="https://jeet-portfolio-ce8m.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-See%20my%20work-7c3aed?style=for-the-badge&logo=vercel&logoColor=white" alt="View portfolio" /></a>
-  <a href="mailto:jeetmi9764@gmail.com"><img src="https://img.shields.io/badge/Email-Say%20hello-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Send email" /></a>
-</p>
-
 <div align="center">
 
-### ✨ Thanks lets connect !!
+### <span style="color:#00f58a">root@jeet:~$</span> let's_build_something
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:06b6d4,50:312e81,100:0f172a&height=100&section=footer" width="100%" alt="Footer banner" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&duration=2600&pause=900&color=00F58A&center=true&vCenter=true&width=420&lines=Stay+curious.;Build+with+purpose.;Turn+ideas+into+code." alt="Terminal typing animation" />
+
+<a href="https://jeet-portfolio-ce8m.vercel.app/">PORTFOLIO</a> ·
+<a href="https://www.linkedin.com/in/jeet-choudhari-b6b346311/">LINKEDIN</a> ·
+<a href="mailto:jeetmi9764@gmail.com">CONTACT</a>
 
 </div>
