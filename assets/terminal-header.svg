@@ -107,7 +107,7 @@
   <circle cx="28" cy="23" r="6" fill="#ff5f56" />
   <circle cx="48" cy="23" r="6" fill="#ffbd2e" />
   <circle cx="68" cy="23" r="6" fill="#27c93f" />
-  <text x="92" y="27" class="mono" font-size="13" font-weight="600" fill="#00ff88">$ whoami --verbose</text>
+  <text x="92" y="27" class="mono" font-size="13" font-weight="600" fill="#00ff88">$ whoami --JEET</text>
   <text x="972" y="27" class="mono" font-size="11" fill="#467a63" text-anchor="end">zsh - 100x26</text>
 
   
