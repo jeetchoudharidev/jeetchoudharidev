@@ -85,19 +85,6 @@ AI/ML-Based Wallet Risk Scoring Engine
 </td>
 <td width="50%" valign="top">
 
-### <a href="https://github.com/jeetchoudharidev/MuleTrace-India">MuleTrace-India</a>
-
-An India-focused project exploring mule-account tracing and financial-crime intelligence.
-
-<sub><b>Multiple technologies</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-12-19</sub>
-
-<a href="https://github.com/jeetchoudharidev/MuleTrace-India">VIEW REPOSITORY →</a>
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
 ### <a href="https://github.com/jeetchoudharidev/cloud-incident-tracker">cloud-incident-tracker</a>
 
 A MERN incident-management dashboard for outages, severity filtering, service health, and incident lifecycle workflows.
@@ -107,6 +94,8 @@ A MERN incident-management dashboard for outages, severity filtering, service he
 <a href="https://github.com/jeetchoudharidev/cloud-incident-tracker">VIEW REPOSITORY →</a>
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### <a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension">quick-comment-analyzer-chromeextension</a>
@@ -118,8 +107,6 @@ Chrome extension
 <a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension">VIEW REPOSITORY →</a>
 
 </td>
-</tr>
-<tr>
 <td width="50%" valign="top">
 
 ### <a href="https://github.com/jeetchoudharidev/ComplianceAudito">ComplianceAudito</a>
@@ -131,6 +118,8 @@ An OpenEnv document-auditing environment for GDPR/CCPA compliance, with clause r
 <a href="https://github.com/jeetchoudharidev/ComplianceAudito">VIEW REPOSITORY →</a>
 
 </td>
+</tr>
+<tr>
 <td width="50%" valign="top">
 
 ### <a href="https://github.com/jeetchoudharidev/doc-extracter">doc-extracter</a>
@@ -140,6 +129,17 @@ extract information form the provided document
 <sub><b>Python</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-11-21</sub>
 
 <a href="https://github.com/jeetchoudharidev/doc-extracter">VIEW REPOSITORY →</a>
+
+</td>
+<td width="50%" valign="top">
+
+### <a href="https://github.com/jeetchoudharidev/lab_ai_practical">lab_ai_practical</a>
+
+lab-practicals
+
+<sub><b>Python</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-11-01</sub>
+
+<a href="https://github.com/jeetchoudharidev/lab_ai_practical">VIEW REPOSITORY →</a>
 
 </td>
 </tr>
