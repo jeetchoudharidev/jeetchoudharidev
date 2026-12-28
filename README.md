@@ -122,6 +122,17 @@ An OpenEnv document-auditing environment for GDPR/CCPA compliance, with clause r
 <tr>
 <td width="50%" valign="top">
 
+### <a href="https://github.com/jeetchoudharidev/FieldProofAI">FieldProofAI</a>
+
+Explore the source code and project documentation.
+
+<sub><b>Multiple technologies</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-12-26</sub>
+
+<a href="https://github.com/jeetchoudharidev/FieldProofAI">VIEW REPOSITORY →</a>
+
+</td>
+<td width="50%" valign="top">
+
 ### <a href="https://github.com/jeetchoudharidev/doc-extracter">doc-extracter</a>
 
 extract information form the provided document
@@ -129,17 +140,6 @@ extract information form the provided document
 <sub><b>Python</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-11-21</sub>
 
 <a href="https://github.com/jeetchoudharidev/doc-extracter">VIEW REPOSITORY →</a>
-
-</td>
-<td width="50%" valign="top">
-
-### <a href="https://github.com/jeetchoudharidev/lab_ai_practical">lab_ai_practical</a>
-
-lab-practicals
-
-<sub><b>Python</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-11-01</sub>
-
-<a href="https://github.com/jeetchoudharidev/lab_ai_practical">VIEW REPOSITORY →</a>
 
 </td>
 </tr>
