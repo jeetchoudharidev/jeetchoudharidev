@@ -1,190 +1,152 @@
-<div align="center">
+<picture>
+  <source media="(min-width: 646px) and (max-width: 732px), (min-width: 946px) and (max-width: 1099px)" srcset="assets/avatar.svg" width="240">
+  <source media="(min-width: 733px) and (max-width: 767px), (min-width: 1100px) and (max-width: 1268px)" srcset="assets/avatar.svg" width="250">
+  <source media="(max-width: 1099px)" srcset="assets/avatar.svg" width="270">
+  <img align="right" src="assets/avatar.svg" width="316" alt="Jeet sitting in a gaming chair wearing a black hoodie with a glowing </> symbol, lit in neon violet and electric cyan">
+</picture>
 
-<img src="assets/terminal-header.svg" width="100%" alt="Jeet Choudhari — neon green hacker terminal profile" />
+<p>
+  <picture>
+    <source media="(min-width: 646px) and (max-width: 732px), (min-width: 946px) and (max-width: 1099px)" srcset="assets/stickers.svg" width="300">
+    <source media="(min-width: 733px) and (max-width: 767px), (min-width: 1100px) and (max-width: 1268px)" srcset="assets/stickers.svg" width="380">
+    <img src="assets/stickers.svg" width="500" alt="Four chibi developer stickers">
+  </picture>
+  <br>
+  <picture>
+    <source media="(min-width: 646px) and (max-width: 732px), (min-width: 946px) and (max-width: 1099px)" srcset="assets/stats.svg" width="300">
+    <source media="(min-width: 733px) and (max-width: 767px), (min-width: 1100px) and (max-width: 1268px)" srcset="assets/stats.svg" width="380">
+    <img src="assets/stats.svg" width="500" alt="Jeet's GitHub stats">
+  </picture>
+  <br clear="both">
+</p>
 
-<br/>
+<p align="center">
+  <a href="https://drive.google.com/file/d/19BUR57Rkt9F4gjHrvIvGSgeIk6GtndRf/view?usp=drive_link"><picture>
+    <source media="(min-width: 660px) and (max-width: 767px), (min-width: 945px) and (max-width: 1155px)" srcset="assets/link-resume.svg" width="180">
+    <source media="(min-width: 590px) and (max-width: 659px), (min-width: 870px) and (max-width: 944px)" srcset="assets/link-resume.svg" width="148">
+    <source media="(min-width: 1240px) and (max-width: 1287px)" srcset="assets/link-resume.svg" width="126">
+    <source media="(max-width: 354px), (min-width: 451px) and (max-width: 519px), (min-width: 768px) and (max-width: 809px), (min-width: 1156px) and (max-width: 1239px)" srcset="assets/link-resume.svg" width="112">
+    <img src="assets/link-resume.svg" width="128" alt="Resume"></picture></a>
+  <a href="https://jeet-portfolio-ce8m.vercel.app/"><picture>
+    <source media="(min-width: 660px) and (max-width: 767px), (min-width: 945px) and (max-width: 1155px)" srcset="assets/link-portfolio.svg" width="180">
+    <source media="(min-width: 590px) and (max-width: 659px), (min-width: 870px) and (max-width: 944px)" srcset="assets/link-portfolio.svg" width="148">
+    <source media="(min-width: 1240px) and (max-width: 1287px)" srcset="assets/link-portfolio.svg" width="126">
+    <source media="(max-width: 354px), (min-width: 451px) and (max-width: 519px), (min-width: 768px) and (max-width: 809px), (min-width: 1156px) and (max-width: 1239px)" srcset="assets/link-portfolio.svg" width="112">
+    <img src="assets/link-portfolio.svg" width="128" alt="Portfolio"></picture></a>
+  <a href="https://www.linkedin.com/in/jeet-choudhary-b6b346311/"><picture>
+    <source media="(min-width: 660px) and (max-width: 767px), (min-width: 945px) and (max-width: 1155px)" srcset="assets/link-linkedin.svg" width="180">
+    <source media="(min-width: 590px) and (max-width: 659px), (min-width: 870px) and (max-width: 944px)" srcset="assets/link-linkedin.svg" width="148">
+    <source media="(min-width: 1240px) and (max-width: 1287px)" srcset="assets/link-linkedin.svg" width="126">
+    <source media="(max-width: 354px), (min-width: 451px) and (max-width: 519px), (min-width: 768px) and (max-width: 809px), (min-width: 1156px) and (max-width: 1239px)" srcset="assets/link-linkedin.svg" width="112">
+    <img src="assets/link-linkedin.svg" width="128" alt="LinkedIn"></picture></a>
+  <a href="https://leetcode.com/u/jeetchoudhari18/"><picture>
+    <source media="(min-width: 660px) and (max-width: 767px), (min-width: 945px) and (max-width: 1155px)" srcset="assets/link-leetcode.svg" width="180">
+    <source media="(min-width: 590px) and (max-width: 659px), (min-width: 870px) and (max-width: 944px)" srcset="assets/link-leetcode.svg" width="148">
+    <source media="(min-width: 1240px) and (max-width: 1287px)" srcset="assets/link-leetcode.svg" width="126">
+    <source media="(max-width: 354px), (min-width: 451px) and (max-width: 519px), (min-width: 768px) and (max-width: 809px), (min-width: 1156px) and (max-width: 1239px)" srcset="assets/link-leetcode.svg" width="112">
+    <img src="assets/link-leetcode.svg" width="128" alt="LeetCode"></picture></a>
+  <a href="https://github.com/jeetchoudharidev"><picture>
+    <source media="(min-width: 660px) and (max-width: 767px), (min-width: 945px) and (max-width: 1155px)" srcset="assets/link-github.svg" width="180">
+    <source media="(min-width: 590px) and (max-width: 659px), (min-width: 870px) and (max-width: 944px)" srcset="assets/link-github.svg" width="148">
+    <source media="(min-width: 1240px) and (max-width: 1287px)" srcset="assets/link-github.svg" width="126">
+    <source media="(max-width: 354px), (min-width: 451px) and (max-width: 519px), (min-width: 768px) and (max-width: 809px), (min-width: 1156px) and (max-width: 1239px)" srcset="assets/link-github.svg" width="112">
+    <img src="assets/link-github.svg" width="128" alt="GitHub"></picture></a>
+  <a href="mailto:jeetmi9764@gmail.com"><picture>
+    <source media="(min-width: 660px) and (max-width: 767px), (min-width: 945px) and (max-width: 1155px)" srcset="assets/link-email.svg" width="180">
+    <source media="(min-width: 590px) and (max-width: 659px), (min-width: 870px) and (max-width: 944px)" srcset="assets/link-email.svg" width="148">
+    <source media="(min-width: 1240px) and (max-width: 1287px)" srcset="assets/link-email.svg" width="126">
+    <source media="(max-width: 354px), (min-width: 451px) and (max-width: 519px), (min-width: 768px) and (max-width: 809px), (min-width: 1156px) and (max-width: 1239px)" srcset="assets/link-email.svg" width="112">
+    <img src="assets/link-email.svg" width="128" alt="Email"></picture></a>
+</p>
 
-<a href="https://jeet-portfolio-ce8m.vercel.app/"><img src="https://img.shields.io/badge/PORTFOLIO-00F58A?style=for-the-badge&logo=vercel&logoColor=black" alt="Portfolio" /></a>
-<a href="https://www.linkedin.com/in/jeet-choudhari-b6b346311/"><img src="https://img.shields.io/badge/LINKEDIN-00D9FF?style=for-the-badge&logo=linkedin&logoColor=black" alt="LinkedIn" /></a>
-<a href="https://leetcode.com/u/jeetchoudhari18/"><img src="https://img.shields.io/badge/LEETCODE-00F58A?style=for-the-badge&logo=leetcode&logoColor=black" alt="LeetCode" /></a>
-<a href="mailto:jeetmi9764@gmail.com"><img src="https://img.shields.io/badge/EMAIL-00D9FF?style=for-the-badge&logo=gmail&logoColor=black" alt="Email" /></a>
+<p align="center">
+  <picture>
+    <source media="(max-width: 680px), (min-width: 768px) and (max-width: 984px), (min-width: 1012px) and (max-width: 1048px)" srcset="assets/info-small.svg">
+    <img src="assets/info.svg" width="100%" alt="Jeet on GitHub: activity, community, repositories, issues and pull requests, and languages">
+  </picture>
+</p>
 
-<br/><br/>
+<p align="center">
+  <img src="assets/year.svg" width="100%" alt="My last year of contributions: one isometric block per day, taller and brighter on busy days">
+</p>
 
-<img src="https://komarev.com/ghpvc/?username=jeetchoudharidev&style=flat-square&color=00f58a&label=PROFILE+VISITS" alt="Profile visits" />
-<img src="https://img.shields.io/github/followers/jeetchoudharidev?style=flat-square&color=00d9ff&label=FOLLOWERS" alt="GitHub followers" />
+<p align="center"><img src="assets/divider.svg" width="200" alt=""></p>
 
-</div>
+<h3 align="center">Build Vault</h3>
 
----
+<p align="center">Systems and AI tools built to solve real-world problems. Click any module to open the repository.</p>
 
-## <span style="color:#00f58a">// ABOUT_ME</span>
+<p align="center">
+  <a href="https://github.com/jeetchoudharidev/DSA-GPT"><img src="assets/card-dsa-gpt.svg" width="19%" alt="DSA-GPT"></a>
+  <a href="https://github.com/jeetchoudharidev/OceanWatch"><img src="assets/card-oceanwatch.svg" width="19%" alt="OceanWatch"></a>
+  <a href="https://github.com/jeetchoudharidev/wallet-risk-scorer"><img src="assets/card-wallet-risk.svg" width="19%" alt="Wallet Risk Scorer"></a>
+  <a href="https://github.com/jeetchoudharidev/cloud-incident-tracker"><img src="assets/card-incident.svg" width="19%" alt="Cloud Incident Tracker"></a>
+  <a href="https://github.com/jeetchoudharidev/ComplianceAudito"><img src="assets/card-compliance.svg" width="19%" alt="ComplianceAudito"></a>
+</p>
 
-```bash
-$ whoami
-Jeet Choudhari
-
-$ role
-Developer • AI / RAG Explorer • Computer Science Student
-
-$ location
-Pune, India
-
-$ current_focus
-Artificial Intelligence • RAG • Intelligent Systems • Software Developer
-```
-
-- Interested in document intelligence, machine learning, computer vision, and full-stack development.
-- Exploring how AI can support technical documentation and inspection workflows.
-- Learning by building projects, solving DSA problems, and iterating on real software.
-- Building practical AI applications and exploring Retrieval-Augmented Generation.
-
-> "Build useful things. Understand how they work. Keep improving."
-
-## <span style="color:#00f58a">// SELECTED_PROJECTS</span>
-
-<sub>Synced from public GitHub repositories. This section refreshes automatically.</sub>
-
-<!-- PROJECTS:START -->
-<table width="100%">
-<tr>
-<td width="50%" valign="top">
-
-### <a href="https://github.com/jeetchoudharidev/DSA-GPT">DSA-GPT</a>
-
-A Python and PyTorch DSA assistant featuring a from-scratch Transformer, QLoRA fine-tuned coding model, and compiler-verified C++17 solutions.
-
-<sub><b>Python</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-12-16</sub>
-
-<a href="https://github.com/jeetchoudharidev/DSA-GPT">VIEW REPOSITORY →</a>
-
-</td>
-<td width="50%" valign="top">
-
-### <a href="https://github.com/jeetchoudharidev/OceanWatch">OceanWatch</a>
-
-Maritime oil-spill detection and vessel attribution for Indian waters using SAR imagery, drift modelling, vessel data, and evidence-aware incident analysis.
-
-<sub><b>Multiple technologies</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-09-24</sub>
-
-<a href="https://github.com/jeetchoudharidev/OceanWatch">VIEW REPOSITORY →</a>
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### <a href="https://github.com/jeetchoudharidev/wallet-risk-scorer">wallet-risk-scorer</a>
-
-AI/ML-Based Wallet Risk Scoring Engine
-
-<sub><b>Python</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-12-17</sub>
-
-<a href="https://github.com/jeetchoudharidev/wallet-risk-scorer">VIEW REPOSITORY →</a>
-
-</td>
-<td width="50%" valign="top">
-
-### <a href="https://github.com/jeetchoudharidev/cloud-incident-tracker">cloud-incident-tracker</a>
-
-A MERN incident-management dashboard for outages, severity filtering, service health, and incident lifecycle workflows.
-
-<sub><b>JavaScript</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-12-21</sub>
-
-<a href="https://github.com/jeetchoudharidev/cloud-incident-tracker">VIEW REPOSITORY →</a>
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### <a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension">quick-comment-analyzer-chromeextension</a>
-
-Chrome extension
-
-<sub><b>HTML</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-11-02</sub>
-
-<a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension">VIEW REPOSITORY →</a>
-
-</td>
-<td width="50%" valign="top">
-
-### <a href="https://github.com/jeetchoudharidev/ComplianceAudito">ComplianceAudito</a>
-
-An OpenEnv document-auditing environment for GDPR/CCPA compliance, with clause review actions and evaluation graders.
-
-<sub><b>Python</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-05-17</sub>
-
-<a href="https://github.com/jeetchoudharidev/ComplianceAudito">VIEW REPOSITORY →</a>
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### <a href="https://github.com/jeetchoudharidev/FieldProofAI">FieldProofAI</a>
-
-Explore the source code and project documentation.
-
-<sub><b>Multiple technologies</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-12-26</sub>
-
-<a href="https://github.com/jeetchoudharidev/FieldProofAI">VIEW REPOSITORY →</a>
-
-</td>
-<td width="50%" valign="top">
-
-### <a href="https://github.com/jeetchoudharidev/doc-extracter">doc-extracter</a>
-
-extract information form the provided document
-
-<sub><b>Python</b> &nbsp;·&nbsp; ★ 0 &nbsp;·&nbsp; Updated 2026-11-21</sub>
-
-<a href="https://github.com/jeetchoudharidev/doc-extracter">VIEW REPOSITORY →</a>
-
-</td>
-</tr>
+<table align="center">
+  <tr><th>Challenge</th><th>Build</th><th>Stack</th></tr>
+  <tr><td>Compiler-verified DSA reasoning</td><td><a href="https://github.com/jeetchoudharidev/DSA-GPT">DSA-GPT</a></td><td>Python, PyTorch, QLoRA, C++17</td></tr>
+  <tr><td>Oil spills &amp; dark vessels at sea</td><td><a href="https://github.com/jeetchoudharidev/OceanWatch">OceanWatch</a> (<a href="https://ocean-spill.vercel.app">live</a>)</td><td>TypeScript, Python, PyTorch</td></tr>
+  <tr><td>Crypto cyber-fraud wallet triage</td><td><a href="https://github.com/jeetchoudharidev/wallet-risk-scorer">Wallet Risk Scorer</a></td><td>XGBoost, LightGBM, PyTorch GCN, FastAPI</td></tr>
+  <tr><td>Cloud outage lifecycle &amp; telemetry</td><td><a href="https://github.com/jeetchoudharidev/cloud-incident-tracker">Cloud Incident Tracker</a></td><td>MongoDB, Express, React, Node.js</td></tr>
+  <tr><td>GDPR / CCPA document auditing</td><td><a href="https://github.com/jeetchoudharidev/ComplianceAudito">ComplianceAudito</a></td><td>OpenEnv, Python, Docker</td></tr>
 </table>
-<!-- PROJECTS:END -->
 
-## <span style="color:#00f58a">// TECH_STACK</span>
+<p align="center"><img src="assets/divider.svg" width="200" alt=""></p>
 
-<div align="center">
+<h3 align="center">AI and Machine Learning</h3>
 
-<img src="https://skillicons.dev/icons?i=cpp,python,js,ts,react,nodejs,html,css,git,github,vscode&theme=dark" alt="C++, Python, JavaScript, TypeScript, React, Node.js, HTML, CSS, Git, GitHub and VS Code" />
+<table align="center">
+  <tr><th>Project</th><th>What the AI does</th><th>Models &amp; Architecture</th></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/DSA-GPT">DSA-GPT</a></td><td>Generates algorithmic intuition, complexity analysis, and locally <code>g++</code>-verified C++17 code with hybrid compile-repair</td><td>5.80M custom Transformer + Qwen2.5-Coder-1.5B QLoRA</td></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/OceanWatch">OceanWatch</a></td><td>Detects oil slicks in Sentinel-1 SAR radar imagery, models backward/forward drift, and ranks candidate vessels</td><td>U-Net + SAR vessel detector</td></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/wallet-risk-scorer">Wallet Risk Scorer</a></td><td>Benchmarks graph-topology features on Elliptic++ transactions, calibrates scores, and surfaces TreeSHAP risk drivers</td><td>XGBoost, LightGBM, 2-layer GCN, TreeSHAP</td></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/ComplianceAudito">ComplianceAudito</a></td><td>Evaluates policy clauses in an OpenEnv auditing loop with binary and weighted F1 compliance graders</td><td>OpenEnv RL / LLM auditing environment</td></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension">Quick Comment Analyzer</a></td><td>Scores selected webpage text from a Chrome context menu with sentiment labels and probability confidence (<a href="https://quick-comment-analyzer-chromeextension.onrender.com/">live</a>)</td><td>TF-IDF + Logistic Regression (scikit-learn)</td></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/Cinematch-movie_recommender">CineMatch</a></td><td>Matches similar films from plot, genre, keyword, cast, and director vectors (<a href="https://cinematch-jeet.streamlit.app/">live</a>)</td><td>Porter Stemmer + Cosine Similarity</td></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/doc-extracter">Document Extractor</a></td><td>Extracts reading-order lines and structured tables from PDFs, DOCX files, and scanned images locally</td><td>Tesseract OCR + layout geometry pipeline</td></tr>
+</table>
 
-<br/><br/>
+<p align="center"><img src="assets/divider.svg" width="200" alt=""></p>
 
-<img src="https://img.shields.io/badge/AI%20%2F%20ML-EXPLORING-00F58A?style=for-the-badge&labelColor=07130d" alt="AI and ML" />
-<img src="https://img.shields.io/badge/RAG-BUILDING-00D9FF?style=for-the-badge&labelColor=07130d" alt="RAG" />
+<h3 align="center">Open Source Contributions</h3>
 
-</div>
+<p align="center">
+  <a href="https://github.com/search?q=is%3Apr+author%3Ajeetchoudharidev+is%3Amerged+-user%3Ajeetchoudharidev&type=pullrequests"><img src="https://img.shields.io/github/issues-search?query=is%3Apr%20author%3Ajeetchoudharidev%20is%3Amerged%20-user%3Ajeetchoudharidev&label=merged%20PRs&style=for-the-badge&labelColor=090814&color=9d5cff" alt="Merged PRs"></a>
+  <a href="https://github.com/search?q=is%3Apr+author%3Ajeetchoudharidev+is%3Aopen+-user%3Ajeetchoudharidev&type=pullrequests"><img src="https://img.shields.io/github/issues-search?query=is%3Apr%20author%3Ajeetchoudharidev%20is%3Aopen%20-user%3Ajeetchoudharidev&label=in%20review&style=for-the-badge&labelColor=090814&color=22d3ee" alt="PRs in review"></a>
+</p>
 
-## <span style="color:#00f58a">// GITHUB_STATS</span>
+<table align="center">
+  <tr><th>Project</th><th>Contribution</th><th>Status</th></tr>
+  <tr><td><a href="https://github.com/hariomphulre/Farmmate">hariomphulre/Farmmate</a></td><td><a href="https://github.com/hariomphulre/Farmmate/pull/15">made simpler suggestion bars</a></td><td><img src="https://img.shields.io/github/pulls/detail/state/hariomphulre/Farmmate/15?style=flat-square&label=" alt="status"></td></tr>
+  <tr><td><a href="https://github.com/hariomphulre/Farmmate">hariomphulre/Farmmate</a></td><td><a href="https://github.com/hariomphulre/Farmmate/pull/14">added voice to text and suggestion bar</a></td><td><img src="https://img.shields.io/github/pulls/detail/state/hariomphulre/Farmmate/14?style=flat-square&label=" alt="status"></td></tr>
+  <tr><td><a href="https://github.com/hariomphulre/Farmmate">hariomphulre/Farmmate</a></td><td><a href="https://github.com/hariomphulre/Farmmate/pull/10">Add crop recommendation dataset</a></td><td><img src="https://img.shields.io/github/pulls/detail/state/hariomphulre/Farmmate/10?style=flat-square&label=" alt="status"></td></tr>
+  <tr><td><a href="https://github.com/hariomphulre/Farmmate">hariomphulre/Farmmate</a></td><td><a href="https://github.com/hariomphulre/Farmmate/pull/9">Add disease detection models</a></td><td><img src="https://img.shields.io/github/pulls/detail/state/hariomphulre/Farmmate/9?style=flat-square&label=" alt="status"></td></tr>
+  <tr><td><a href="https://github.com/hariomphulre/Farmmate">hariomphulre/Farmmate</a></td><td><a href="https://github.com/hariomphulre/Farmmate/pull/8">update dashboard UI</a></td><td><img src="https://img.shields.io/github/pulls/detail/state/hariomphulre/Farmmate/8?style=flat-square&label=" alt="status"></td></tr>
+</table>
 
-<div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=jeetchoudharidev&show_icons=true&hide_border=true&bg_color=050a08&title_color=00f58a&icon_color=00d9ff&text_color=d8fbea&rank_icon=github" alt="GitHub statistics" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=jeetchoudharidev&layout=compact&hide_border=true&bg_color=050a08&title_color=00f58a&text_color=d8fbea" alt="Most used languages" />
-  <br/>
-  <img width="90%" src="https://streak-stats.demolab.com?user=jeetchoudharidev&hide_border=true&background=050a08&ring=00f58a&fire=00d9ff&currStreakLabel=00f58a&sideLabels=d8fbea&dates=8aa89a&currStreakNum=d8fbea&sideNums=d8fbea" alt="GitHub contribution streak" />
-</div>
+<p align="center"><img src="assets/divider.svg" width="200" alt=""></p>
 
-## <span style="color:#00f58a">// CURRENT_MISSION</span>
+<h3 align="center">Languages, Frameworks, Tools</h3>
 
-- Strengthen problem-solving and software engineering fundamentals.
-- Build reliable RAG pipelines and document-intelligence applications.
-- Explore practical AI/ML and computer vision systems.
-- Ship projects, write clear documentation, and collaborate on useful ideas.
+<p align="center">
+  <picture>
+    <source media="(max-width: 680px), (min-width: 768px) and (max-width: 984px), (min-width: 1012px) and (max-width: 1048px)" srcset="assets/tech-small.svg">
+    <img src="assets/tech.svg" width="100%" alt="Tech stack. Intelligence: PyTorch, scikit-learn, LightGBM, Transformers, OpenCV, pandas, NumPy. Interface: React, TypeScript, JavaScript, Tailwind, Vite, HTML, CSS. Backend: Python, FastAPI, Flask, Node.js, Express, C++. Data and Ops: MongoDB, PostgreSQL, Redis, Docker, Streamlit, Git, GitHub Actions.">
+  </picture>
+</p>
 
----
+<p align="center"><img src="assets/divider.svg" width="200" alt=""></p>
 
-<div align="center">
+<h3 align="center">Problem Solving</h3>
 
-### <span style="color:#00f58a">root@jeet:~$</span> let's_build_something
+<p align="center">
+  <a href="https://leetcode.com/u/jeetchoudhari18/"><img src="assets/leetcode.svg" width="440" alt="LeetCode: jeetchoudhari18"></a>
+</p>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&duration=2600&pause=900&color=00F58A&center=true&vCenter=true&width=420&lines=Stay+curious.;Build+with+purpose.;Turn+ideas+into+code." alt="Terminal typing animation" />
+<p align="center"><img src="assets/divider.svg" width="200" alt=""></p>
 
-<a href="https://jeet-portfolio-ce8m.vercel.app/">PORTFOLIO</a> ·
-<a href="https://www.linkedin.com/in/jeet-choudhari-b6b346311/">LINKEDIN</a> ·
-<a href="mailto:jeetmi9764@gmail.com">CONTACT</a>
+<p align="center"><img src="assets/tag.svg" width="340" alt="jeetchoudharidev"></p>
 
-</div>
+<p align="center">Driven by curiosity, powered by code.</p>
