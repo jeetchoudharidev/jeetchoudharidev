@@ -9,7 +9,7 @@
   <picture>
     <source media="(min-width: 646px) and (max-width: 732px), (min-width: 946px) and (max-width: 1099px)" srcset="assets/stickers.svg" width="300">
     <source media="(min-width: 733px) and (max-width: 767px), (min-width: 1100px) and (max-width: 1268px)" srcset="assets/stickers.svg" width="380">
-    <img src="assets/stickers.svg" width="500" alt="Four chibi developer stickers">
+    <img src="assets/stickers.svg" width="500" alt="Five chibi developer stickers">
   </picture>
   <br>
   <picture>

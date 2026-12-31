@@ -526,21 +526,21 @@ def avatar():
 
 
 def stickers():
-    """Four chibi developer stickers with gentle staggered floating motion."""
-    w, h = 500, 148
+    """Five chibi developer stickers aligned on a shared baseline with gentle staggered motion."""
+    w, h = 500, 112
     b = base64.b64encode((ART / "stickers.webp").read_bytes()).decode()
-    # Clean horizontal clip regions in 500-wide viewBox (image scaled to 490x146 at x=5, y=1)
-    spans = [(0, 118), (118, 232), (232, 368), (368, 500)]
+    # Five aligned slots in 500-wide viewBox (847x172 sheet scaled to 492x100 at x=4, y=8)
+    spans = [(0, 104.5), (104.5, 196.9), (196.9, 289.8), (289.8, 396.7), (396.7, 500)]
     defs = (
-        f"<image id='st' x='5' y='1' width='490' height='146' href='data:image/webp;base64,{b}'/>"
-        + "".join(f"<clipPath id='s{i}'><rect x='{a}' y='0' width='{b_x - a}' height='{h}'/></clipPath>" for i, (a, b_x) in enumerate(spans))
+        f"<image id='st' x='4' y='8' width='492' height='100' href='data:image/webp;base64,{b}'/>"
+        + "".join(f"<clipPath id='s{i}'><rect x='{a}' y='0' width='{b_x - a:g}' height='{h}'/></clipPath>" for i, (a, b_x) in enumerate(spans))
     )
-    css = ".b{animation:b 4.4s ease-in-out infinite}@keyframes b{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}"
+    css = ".b{animation:b 4.4s ease-in-out infinite}@keyframes b{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.8px)}}"
     groups = "".join(
-        f"<g clip-path='url(#s{i})'><g class='b' style='animation-delay:{-i * 1.1:.1f}s'><use href='#st'/></g></g>"
-        for i in range(4)
+        f"<g clip-path='url(#s{i})'><g class='b' style='animation-delay:{-i * 0.88:.2f}s'><use href='#st'/></g></g>"
+        for i in range(5)
     )
-    return svg(w, h, "Four chibi developer stickers", groups, css, defs)
+    return svg(w, h, "Five chibi developer stickers", groups, css, defs)
 
 
 # ---------------------------------------------------------------- Stats & Info Cards
