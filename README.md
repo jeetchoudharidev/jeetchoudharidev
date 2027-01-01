@@ -169,11 +169,11 @@
 
 <table align="center">
   <tr><th>Recent Accepted Question</th><th>Lang</th><th>Solved</th></tr>
+  <tr><td><a href="https://leetcode.com/problems/binary-search/">Binary Search</a></td><td><code>C++</code></td><td><code>2027-01-01</code></td></tr>
   <tr><td><a href="https://leetcode.com/problems/first-bad-version/">First Bad Version</a></td><td><code>C++</code></td><td><code>2027-01-01</code></td></tr>
   <tr><td><a href="https://leetcode.com/problems/find-center-of-star-graph/">Find Center of Star Graph</a></td><td><code>C++</code></td><td><code>2026-12-31</code></td></tr>
   <tr><td><a href="https://leetcode.com/problems/kth-distinct-string-in-an-array/">Kth Distinct String in an Array</a></td><td><code>C++</code></td><td><code>2026-12-30</code></td></tr>
   <tr><td><a href="https://leetcode.com/problems/maximum-profit-from-valid-topological-order-in-dag/">Maximum Profit from Valid Topological Order in DAG</a></td><td><code>C++</code></td><td><code>2026-12-29</code></td></tr>
-  <tr><td><a href="https://leetcode.com/problems/maximum-69-number/">Maximum 69 Number</a></td><td><code>C++</code></td><td><code>2026-12-29</code></td></tr>
 </table>
 <!-- AUTO:LEETCODE:END -->
 
