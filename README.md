@@ -78,20 +78,20 @@
 
 <!-- AUTO:BUILD_VAULT:START -->
 <p align="center">
-  <a href="https://github.com/jeetchoudharidev/DSA-GPT"><img src="assets/card-dsa-gpt.svg" width="19%" alt="DSA-GPT"></a>
+  <a href="https://github.com/jeetchoudharidev/Farmmate"><img src="assets/card-farmmate.svg" width="19%" alt="Farmmate"></a>
+  <a href="https://github.com/jeetchoudharidev/Movie_Review_Receiver_and_Rater-ML-"><img src="assets/card-movie-review-receiver-and-rater-ml.svg" width="19%" alt="Movie_Review_Receiver_and_Rater-ML-"></a>
   <a href="https://github.com/jeetchoudharidev/OceanWatch"><img src="assets/card-oceanwatch.svg" width="19%" alt="OceanWatch"></a>
-  <a href="https://github.com/jeetchoudharidev/wallet-risk-scorer"><img src="assets/card-wallet-risk.svg" width="19%" alt="Wallet Risk"></a>
-  <a href="https://github.com/jeetchoudharidev/cloud-incident-tracker"><img src="assets/card-incident.svg" width="19%" alt="Incident Hub"></a>
-  <a href="https://github.com/jeetchoudharidev/ComplianceAudito"><img src="assets/card-compliance.svg" width="19%" alt="Compliance"></a>
+  <a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension"><img src="assets/card-quick-comment-analyzer-chromeextension.svg" width="19%" alt="Quick Comment Analyzer"></a>
+  <a href="https://github.com/jeetchoudharidev/Cinematch-movie_recommender"><img src="assets/card-cinematch-movie-recommender.svg" width="19%" alt="CineMatch"></a>
 </p>
 
 <table align="center">
   <tr><th>Challenge</th><th>Build</th><th>Stack</th></tr>
-  <tr><td>Compiler-verified DSA reasoning</td><td><a href="https://github.com/jeetchoudharidev/DSA-GPT">DSA-GPT</a></td><td>Python, PyTorch, QLoRA, C++17</td></tr>
+  <tr><td>Smart &amp; Climate Resilient Agriculture</td><td><a href="https://github.com/jeetchoudharidev/Farmmate">Farmmate</a> (<a href="https://farmmate.hariomphulre.tech">live</a>)</td><td>JavaScript</td></tr>
+  <tr><td>Movie_Review_Receiver_and_Rater-ML- software build</td><td><a href="https://github.com/jeetchoudharidev/Movie_Review_Receiver_and_Rater-ML-">Movie_Review_Receiver_and_Rater-ML-</a></td><td>Jupyter Notebook</td></tr>
   <tr><td>Oil spills &amp; dark vessels at sea</td><td><a href="https://github.com/jeetchoudharidev/OceanWatch">OceanWatch</a> (<a href="https://ocean-spill.vercel.app">live</a>)</td><td>TypeScript, Python, PyTorch</td></tr>
-  <tr><td>Crypto cyber-fraud wallet triage</td><td><a href="https://github.com/jeetchoudharidev/wallet-risk-scorer">Wallet Risk</a></td><td>XGBoost, LightGBM, PyTorch GCN, FastAPI</td></tr>
-  <tr><td>Cloud outage lifecycle &amp; telemetry</td><td><a href="https://github.com/jeetchoudharidev/cloud-incident-tracker">Incident Hub</a></td><td>MongoDB, Express, React, Node.js</td></tr>
-  <tr><td>GDPR / CCPA document auditing</td><td><a href="https://github.com/jeetchoudharidev/ComplianceAudito">Compliance</a></td><td>OpenEnv, Python, Docker</td></tr>
+  <tr><td>Chrome extension</td><td><a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension">Quick Comment Analyzer</a> (<a href="https://quick-comment-analyzer-chromeextension.onrender.com/">live</a>)</td><td>HTML</td></tr>
+  <tr><td>this is my first GIT repository</td><td><a href="https://github.com/jeetchoudharidev/Cinematch-movie_recommender">CineMatch</a> (<a href="https://cinematch-jeet.streamlit.app/">live</a>)</td><td>Jupyter Notebook</td></tr>
 </table>
 <!-- AUTO:BUILD_VAULT:END -->
 
@@ -169,11 +169,11 @@
 
 <table align="center">
   <tr><th>Recent Accepted Question</th><th>Lang</th><th>Solved</th></tr>
+  <tr><td><a href="https://leetcode.com/problems/first-bad-version/">First Bad Version</a></td><td><code>C++</code></td><td><code>2027-01-01</code></td></tr>
   <tr><td><a href="https://leetcode.com/problems/find-center-of-star-graph/">Find Center of Star Graph</a></td><td><code>C++</code></td><td><code>2026-12-31</code></td></tr>
   <tr><td><a href="https://leetcode.com/problems/kth-distinct-string-in-an-array/">Kth Distinct String in an Array</a></td><td><code>C++</code></td><td><code>2026-12-30</code></td></tr>
   <tr><td><a href="https://leetcode.com/problems/maximum-profit-from-valid-topological-order-in-dag/">Maximum Profit from Valid Topological Order in DAG</a></td><td><code>C++</code></td><td><code>2026-12-29</code></td></tr>
   <tr><td><a href="https://leetcode.com/problems/maximum-69-number/">Maximum 69 Number</a></td><td><code>C++</code></td><td><code>2026-12-29</code></td></tr>
-  <tr><td><a href="https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/">Minimum Lights to Illuminate a Road</a></td><td><code>C++</code></td><td><code>2026-12-28</code></td></tr>
 </table>
 <!-- AUTO:LEETCODE:END -->
 
