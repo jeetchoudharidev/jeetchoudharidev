@@ -1111,16 +1111,37 @@ CURATED_META = {
         "ai_models": "OpenEnv RL / LLM auditing environment",
     },
     "quick-comment-analyzer-chromeextension": {
-        "title": "Quick Comment Analyzer", "fallback_lang": "Python", "ai": True,
+        "slug": "quick-comment-analyzer-chromeextension", "title": "Comment AI",
+        "tag": "CHROME · NLP", "subtitle": "Webpage Sentiment",
+        "challenge": "Real-time webpage comment sentiment", "stack": "Python, scikit-learn, Flask, JS",
+        "fallback_lang": "Python", "art": "dsa-gpt", "colors": (CYAN, VIOLET), "ai": True,
         "ai_what": "Scores selected webpage text from a Chrome context menu with sentiment labels and probability confidence",
         "ai_models": "TF-IDF + Logistic Regression (scikit-learn)",
         "homepage": "https://quick-comment-analyzer-chromeextension.onrender.com/",
     },
     "Cinematch-movie_recommender": {
-        "title": "CineMatch", "fallback_lang": "Python", "ai": True,
+        "slug": "cinematch-movie-recommender", "title": "CineMatch",
+        "tag": "NLP · COSINE SIM", "subtitle": "Movie Recommender",
+        "challenge": "Content-based film matching", "stack": "Python, NLP, Streamlit",
+        "fallback_lang": "Python", "art": "oceanwatch", "colors": (VIOLET, CYAN), "ai": True,
         "ai_what": "Matches similar films from plot, genre, keyword, cast, and director vectors",
         "ai_models": "Porter Stemmer + Cosine Similarity",
         "homepage": "https://cinematch-jeet.streamlit.app/",
+    },
+    "Farmmate": {
+        "slug": "farmmate", "title": "Farmmate",
+        "tag": "AGRI AI · FULL-STACK", "subtitle": "Crop &amp; Disease Ops",
+        "challenge": "Smart &amp; climate-resilient farming", "stack": "React, Python, Crop ML, Voice",
+        "fallback_lang": "JavaScript", "art": "incident", "colors": ("#38bdf8", PURPLE), "ai": False,
+        "homepage": "https://farmmate.hariomphulre.tech",
+    },
+    "Movie_Review_Receiver_and_Rater-ML-": {
+        "slug": "movie-review-receiver-and-rater-ml", "title": "Movie Rater ML",
+        "tag": "ML · SENTIMENT", "subtitle": "Review Score Engine",
+        "challenge": "ML-driven movie review rating", "stack": "Python, Jupyter, NLP",
+        "fallback_lang": "Python", "art": "compliance", "colors": (PURPLE, CYAN), "ai": True,
+        "ai_what": "Scores and classifies movie reviews using feature extraction and ML regression/classification pipelines",
+        "ai_models": "NLP text vectorization + scikit-learn",
     },
     "doc-extracter": {
         "title": "Document Extractor", "fallback_lang": "Python", "ai": True,
@@ -1164,7 +1185,7 @@ def _vault_entries(data):
         lang = info.get("lang")
         if not lang or lang == "Code":
             lang = cur.get("fallback_lang", "Code")
-        desc = info.get("desc") or cur.get("challenge") or f"{name} software build"
+        desc = cur.get("challenge") or info.get("desc") or f"{name} software build"
         homepage = info.get("homepage") or cur.get("homepage") or ""
         entries.append({
             "repo": name,
@@ -1397,26 +1418,25 @@ def _render_ai_projects(data):
         "quick-comment-analyzer-chromeextension", "Cinematch-movie_recommender", "doc-extracter",
     ]
     rows, seen = [], set()
-    for name in curated_ai:
+    extras = [
+        name for name, info in sorted(meta.items(), key=lambda kv: kv[1].get("pushed", ""), reverse=True)
+        if name not in curated_ai and not info.get("fork") and name != USER and name not in NOISE_REPOS
+        and AI_KEYWORDS.search(f"{name} {info.get('desc', '')} {' '.join(info.get('topics', []))}")
+    ][:4]
+    for name in curated_ai + extras:
+        if name in seen:
+            continue
         seen.add(name)
-        cur, info = CURATED_META[name], meta.get(name, {})
+        cur, info = CURATED_META.get(name, {}), meta.get(name, {})
         url = info.get("url") or f"https://github.com/{USER}/{name}"
         home = info.get("homepage") or cur.get("homepage") or ""
         live = f" (<a href=\"{home}\">live</a>)" if home else ""
-        rows.append(f"  <tr><td><a href=\"{url}\">{_hesc(cur['title'])}</a></td><td>{cur['ai_what']}{live}</td><td>{cur['ai_models']}</td></tr>")
-    # Automatically include newly created non-fork AI/ML repositories not yet in curated_ai
-    extras = [
-        (name, info) for name, info in meta.items()
-        if name not in seen and not info.get("fork") and name != USER and name not in NOISE_REPOS
-        and AI_KEYWORDS.search(f"{name} {info.get('desc', '')} {' '.join(info.get('topics', []))}")
-    ]
-    extras.sort(key=lambda kv: kv[1].get("pushed", ""), reverse=True)
-    for name, info in extras[:4]:
-        desc = _hesc(info.get("desc")) or "AI / Machine Learning repository synced automatically from GitHub"
-        home = info.get("homepage") or ""
-        live = f" (<a href=\"{home}\">live</a>)" if home else ""
-        stack = ", ".join(info.get("topics", [])[:3]) or (info.get("lang") if info.get("lang") not in (None, "", "Code") else "AI / ML")
-        rows.append(f"  <tr><td><a href=\"{info['url']}\">{_hesc(name)}</a></td><td>{desc}{live}</td><td>{_hesc(stack)}</td></tr>")
+        if "ai_what" in cur:
+            rows.append(f"  <tr><td><a href=\"{url}\">{_hesc(cur['title'])}</a></td><td>{cur['ai_what']}{live}</td><td>{cur['ai_models']}</td></tr>")
+        else:
+            desc = _hesc(info.get("desc")) or "AI / Machine Learning repository synced automatically from GitHub"
+            stack = ", ".join(info.get("topics", [])[:3]) or (info.get("lang") if info.get("lang") not in (None, "", "Code") else "AI / ML")
+            rows.append(f"  <tr><td><a href=\"{url}\">{_hesc(cur.get('title') or name)}</a></td><td>{desc}{live}</td><td>{_hesc(stack)}</td></tr>")
     return (
         "<table align=\"center\">\n"
         "  <tr><th>Project</th><th>What the AI does</th><th>Models &amp; Architecture</th></tr>\n"
