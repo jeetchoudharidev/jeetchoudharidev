@@ -79,19 +79,19 @@
 <!-- AUTO:BUILD_VAULT:START -->
 <p align="center">
   <a href="https://github.com/jeetchoudharidev/Farmmate"><img src="assets/card-farmmate.svg" width="19%" alt="Farmmate"></a>
-  <a href="https://github.com/jeetchoudharidev/Movie_Review_Receiver_and_Rater-ML-"><img src="assets/card-movie-review-receiver-and-rater-ml.svg" width="19%" alt="Movie_Review_Receiver_and_Rater-ML-"></a>
+  <a href="https://github.com/jeetchoudharidev/Movie_Review_Receiver_and_Rater-ML-"><img src="assets/card-movie-review-receiver-and-rater-ml.svg" width="19%" alt="Movie Rater ML"></a>
   <a href="https://github.com/jeetchoudharidev/OceanWatch"><img src="assets/card-oceanwatch.svg" width="19%" alt="OceanWatch"></a>
-  <a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension"><img src="assets/card-quick-comment-analyzer-chromeextension.svg" width="19%" alt="Quick Comment Analyzer"></a>
+  <a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension"><img src="assets/card-quick-comment-analyzer-chromeextension.svg" width="19%" alt="Comment AI"></a>
   <a href="https://github.com/jeetchoudharidev/Cinematch-movie_recommender"><img src="assets/card-cinematch-movie-recommender.svg" width="19%" alt="CineMatch"></a>
 </p>
 
 <table align="center">
   <tr><th>Challenge</th><th>Build</th><th>Stack</th></tr>
-  <tr><td>Smart &amp; Climate Resilient Agriculture</td><td><a href="https://github.com/jeetchoudharidev/Farmmate">Farmmate</a> (<a href="https://farmmate.hariomphulre.tech">live</a>)</td><td>JavaScript</td></tr>
-  <tr><td>Movie_Review_Receiver_and_Rater-ML- software build</td><td><a href="https://github.com/jeetchoudharidev/Movie_Review_Receiver_and_Rater-ML-">Movie_Review_Receiver_and_Rater-ML-</a></td><td>Jupyter Notebook</td></tr>
+  <tr><td>Smart &amp; climate-resilient farming</td><td><a href="https://github.com/jeetchoudharidev/Farmmate">Farmmate</a> (<a href="https://farmmate.hariomphulre.tech">live</a>)</td><td>React, Python, Crop ML, Voice</td></tr>
+  <tr><td>ML-driven movie review rating</td><td><a href="https://github.com/jeetchoudharidev/Movie_Review_Receiver_and_Rater-ML-">Movie Rater ML</a></td><td>Python, Jupyter, NLP</td></tr>
   <tr><td>Oil spills &amp; dark vessels at sea</td><td><a href="https://github.com/jeetchoudharidev/OceanWatch">OceanWatch</a> (<a href="https://ocean-spill.vercel.app">live</a>)</td><td>TypeScript, Python, PyTorch</td></tr>
-  <tr><td>Chrome extension</td><td><a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension">Quick Comment Analyzer</a> (<a href="https://quick-comment-analyzer-chromeextension.onrender.com/">live</a>)</td><td>HTML</td></tr>
-  <tr><td>this is my first GIT repository</td><td><a href="https://github.com/jeetchoudharidev/Cinematch-movie_recommender">CineMatch</a> (<a href="https://cinematch-jeet.streamlit.app/">live</a>)</td><td>Jupyter Notebook</td></tr>
+  <tr><td>Real-time webpage comment sentiment</td><td><a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension">Comment AI</a> (<a href="https://quick-comment-analyzer-chromeextension.onrender.com/">live</a>)</td><td>Python, scikit-learn, Flask, JS</td></tr>
+  <tr><td>Content-based film matching</td><td><a href="https://github.com/jeetchoudharidev/Cinematch-movie_recommender">CineMatch</a> (<a href="https://cinematch-jeet.streamlit.app/">live</a>)</td><td>Python, NLP, Streamlit</td></tr>
 </table>
 <!-- AUTO:BUILD_VAULT:END -->
 
@@ -119,11 +119,11 @@
   <tr><td><a href="https://github.com/jeetchoudharidev/OceanWatch">OceanWatch</a></td><td>Detects oil slicks in Sentinel-1 SAR radar imagery, models backward/forward drift, and ranks candidate vessels (<a href="https://ocean-spill.vercel.app">live</a>)</td><td>U-Net + SAR vessel detector</td></tr>
   <tr><td><a href="https://github.com/jeetchoudharidev/wallet-risk-scorer">Wallet Risk</a></td><td>Benchmarks graph-topology features on Elliptic++ transactions, calibrates scores, and surfaces TreeSHAP risk drivers</td><td>XGBoost, LightGBM, 2-layer GCN, TreeSHAP</td></tr>
   <tr><td><a href="https://github.com/jeetchoudharidev/ComplianceAudito">Compliance</a></td><td>Evaluates policy clauses in an OpenEnv auditing loop with binary and weighted F1 compliance graders</td><td>OpenEnv RL / LLM auditing environment</td></tr>
-  <tr><td><a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension">Quick Comment Analyzer</a></td><td>Scores selected webpage text from a Chrome context menu with sentiment labels and probability confidence (<a href="https://quick-comment-analyzer-chromeextension.onrender.com/">live</a>)</td><td>TF-IDF + Logistic Regression (scikit-learn)</td></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension">Comment AI</a></td><td>Scores selected webpage text from a Chrome context menu with sentiment labels and probability confidence (<a href="https://quick-comment-analyzer-chromeextension.onrender.com/">live</a>)</td><td>TF-IDF + Logistic Regression (scikit-learn)</td></tr>
   <tr><td><a href="https://github.com/jeetchoudharidev/Cinematch-movie_recommender">CineMatch</a></td><td>Matches similar films from plot, genre, keyword, cast, and director vectors (<a href="https://cinematch-jeet.streamlit.app/">live</a>)</td><td>Porter Stemmer + Cosine Similarity</td></tr>
   <tr><td><a href="https://github.com/jeetchoudharidev/doc-extracter">Document Extractor</a></td><td>Extracts reading-order lines and structured tables from PDFs, DOCX files, and scanned images locally</td><td>Tesseract OCR + layout geometry pipeline</td></tr>
   <tr><td><a href="https://github.com/jeetchoudharidev/FieldProofAI">FieldProofAI</a></td><td>AI / Machine Learning repository synced automatically from GitHub</td><td>AI / ML</td></tr>
-  <tr><td><a href="https://github.com/jeetchoudharidev/Movie_Review_Receiver_and_Rater-ML-">Movie_Review_Receiver_and_Rater-ML-</a></td><td>AI / Machine Learning repository synced automatically from GitHub</td><td>Jupyter Notebook</td></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/Movie_Review_Receiver_and_Rater-ML-">Movie Rater ML</a></td><td>Scores and classifies movie reviews using feature extraction and ML regression/classification pipelines</td><td>NLP text vectorization + scikit-learn</td></tr>
 </table>
 <!-- AUTO:AI_PROJECTS:END -->
 
