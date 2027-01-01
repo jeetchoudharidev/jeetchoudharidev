@@ -108,6 +108,14 @@
 </table>
 <!-- AUTO:LATEST_CODE:END -->
 
+<h4 align="center">Latest Active Repositories</h4>
+
+<!-- AUTO:LATEST_CODE:START -->
+<table align="center">
+  <tr><th>Repository</th><th>Focus</th><th>Lang</th><th>Updated</th></tr>
+</table>
+<!-- AUTO:LATEST_CODE:END -->
+
 <p align="center"><img src="assets/divider.svg" width="200" alt=""></p>
 
 <h3 align="center">AI and Machine Learning</h3>
@@ -166,6 +174,7 @@
 <p align="center">
   <a href="https://leetcode.com/u/jeetchoudhari18/"><img src="assets/leetcode.svg" width="500" alt="LeetCode: jeetchoudhari18"></a>
 </p>
+<!-- AUTO:LEETCODE:END -->
 
 <table align="center">
   <tr><th>Recent Accepted Question</th><th>Lang</th><th>Solved</th></tr>
