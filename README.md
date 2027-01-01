@@ -76,37 +76,56 @@
 
 <p align="center">Systems and AI tools built to solve real-world problems. Click any module to open the repository.</p>
 
+<!-- AUTO:BUILD_VAULT:START -->
 <p align="center">
   <a href="https://github.com/jeetchoudharidev/DSA-GPT"><img src="assets/card-dsa-gpt.svg" width="19%" alt="DSA-GPT"></a>
   <a href="https://github.com/jeetchoudharidev/OceanWatch"><img src="assets/card-oceanwatch.svg" width="19%" alt="OceanWatch"></a>
-  <a href="https://github.com/jeetchoudharidev/wallet-risk-scorer"><img src="assets/card-wallet-risk.svg" width="19%" alt="Wallet Risk Scorer"></a>
-  <a href="https://github.com/jeetchoudharidev/cloud-incident-tracker"><img src="assets/card-incident.svg" width="19%" alt="Cloud Incident Tracker"></a>
-  <a href="https://github.com/jeetchoudharidev/ComplianceAudito"><img src="assets/card-compliance.svg" width="19%" alt="ComplianceAudito"></a>
+  <a href="https://github.com/jeetchoudharidev/wallet-risk-scorer"><img src="assets/card-wallet-risk.svg" width="19%" alt="Wallet Risk"></a>
+  <a href="https://github.com/jeetchoudharidev/cloud-incident-tracker"><img src="assets/card-incident.svg" width="19%" alt="Incident Hub"></a>
+  <a href="https://github.com/jeetchoudharidev/ComplianceAudito"><img src="assets/card-compliance.svg" width="19%" alt="Compliance"></a>
 </p>
 
 <table align="center">
   <tr><th>Challenge</th><th>Build</th><th>Stack</th></tr>
   <tr><td>Compiler-verified DSA reasoning</td><td><a href="https://github.com/jeetchoudharidev/DSA-GPT">DSA-GPT</a></td><td>Python, PyTorch, QLoRA, C++17</td></tr>
   <tr><td>Oil spills &amp; dark vessels at sea</td><td><a href="https://github.com/jeetchoudharidev/OceanWatch">OceanWatch</a> (<a href="https://ocean-spill.vercel.app">live</a>)</td><td>TypeScript, Python, PyTorch</td></tr>
-  <tr><td>Crypto cyber-fraud wallet triage</td><td><a href="https://github.com/jeetchoudharidev/wallet-risk-scorer">Wallet Risk Scorer</a></td><td>XGBoost, LightGBM, PyTorch GCN, FastAPI</td></tr>
-  <tr><td>Cloud outage lifecycle &amp; telemetry</td><td><a href="https://github.com/jeetchoudharidev/cloud-incident-tracker">Cloud Incident Tracker</a></td><td>MongoDB, Express, React, Node.js</td></tr>
-  <tr><td>GDPR / CCPA document auditing</td><td><a href="https://github.com/jeetchoudharidev/ComplianceAudito">ComplianceAudito</a></td><td>OpenEnv, Python, Docker</td></tr>
+  <tr><td>Crypto cyber-fraud wallet triage</td><td><a href="https://github.com/jeetchoudharidev/wallet-risk-scorer">Wallet Risk</a></td><td>XGBoost, LightGBM, PyTorch GCN, FastAPI</td></tr>
+  <tr><td>Cloud outage lifecycle &amp; telemetry</td><td><a href="https://github.com/jeetchoudharidev/cloud-incident-tracker">Incident Hub</a></td><td>MongoDB, Express, React, Node.js</td></tr>
+  <tr><td>GDPR / CCPA document auditing</td><td><a href="https://github.com/jeetchoudharidev/ComplianceAudito">Compliance</a></td><td>OpenEnv, Python, Docker</td></tr>
 </table>
+<!-- AUTO:BUILD_VAULT:END -->
+
+<h4 align="center">Latest Active Repositories</h4>
+
+<!-- AUTO:LATEST_CODE:START -->
+<table align="center">
+  <tr><th>Repository</th><th>Focus</th><th>Lang</th><th>Updated</th></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/FieldProofAI">FieldProofAI</a></td><td>Active software build</td><td>Multi</td><td><code>2026-12-26</code></td></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/cloud-incident-tracker">cloud-incident-tracker</a></td><td>Cloud outage lifecycle &amp; telemetry</td><td>JavaScript</td><td><code>2026-12-21</code></td></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/wallet-risk-scorer">wallet-risk-scorer</a></td><td>AI/ML-Based Wallet Risk Scoring Engine</td><td>Python</td><td><code>2026-12-17</code></td></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/DSA-GPT">DSA-GPT</a></td><td>Compiler-verified DSA reasoning</td><td>Python</td><td><code>2026-12-16</code></td></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/doc-extracter">doc-extracter</a></td><td>extract information form the provided document</td><td>Python</td><td><code>2026-11-21</code></td></tr>
+</table>
+<!-- AUTO:LATEST_CODE:END -->
 
 <p align="center"><img src="assets/divider.svg" width="200" alt=""></p>
 
 <h3 align="center">AI and Machine Learning</h3>
 
+<!-- AUTO:AI_PROJECTS:START -->
 <table align="center">
   <tr><th>Project</th><th>What the AI does</th><th>Models &amp; Architecture</th></tr>
   <tr><td><a href="https://github.com/jeetchoudharidev/DSA-GPT">DSA-GPT</a></td><td>Generates algorithmic intuition, complexity analysis, and locally <code>g++</code>-verified C++17 code with hybrid compile-repair</td><td>5.80M custom Transformer + Qwen2.5-Coder-1.5B QLoRA</td></tr>
-  <tr><td><a href="https://github.com/jeetchoudharidev/OceanWatch">OceanWatch</a></td><td>Detects oil slicks in Sentinel-1 SAR radar imagery, models backward/forward drift, and ranks candidate vessels</td><td>U-Net + SAR vessel detector</td></tr>
-  <tr><td><a href="https://github.com/jeetchoudharidev/wallet-risk-scorer">Wallet Risk Scorer</a></td><td>Benchmarks graph-topology features on Elliptic++ transactions, calibrates scores, and surfaces TreeSHAP risk drivers</td><td>XGBoost, LightGBM, 2-layer GCN, TreeSHAP</td></tr>
-  <tr><td><a href="https://github.com/jeetchoudharidev/ComplianceAudito">ComplianceAudito</a></td><td>Evaluates policy clauses in an OpenEnv auditing loop with binary and weighted F1 compliance graders</td><td>OpenEnv RL / LLM auditing environment</td></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/OceanWatch">OceanWatch</a></td><td>Detects oil slicks in Sentinel-1 SAR radar imagery, models backward/forward drift, and ranks candidate vessels (<a href="https://ocean-spill.vercel.app">live</a>)</td><td>U-Net + SAR vessel detector</td></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/wallet-risk-scorer">Wallet Risk</a></td><td>Benchmarks graph-topology features on Elliptic++ transactions, calibrates scores, and surfaces TreeSHAP risk drivers</td><td>XGBoost, LightGBM, 2-layer GCN, TreeSHAP</td></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/ComplianceAudito">Compliance</a></td><td>Evaluates policy clauses in an OpenEnv auditing loop with binary and weighted F1 compliance graders</td><td>OpenEnv RL / LLM auditing environment</td></tr>
   <tr><td><a href="https://github.com/jeetchoudharidev/quick-comment-analyzer-chromeextension">Quick Comment Analyzer</a></td><td>Scores selected webpage text from a Chrome context menu with sentiment labels and probability confidence (<a href="https://quick-comment-analyzer-chromeextension.onrender.com/">live</a>)</td><td>TF-IDF + Logistic Regression (scikit-learn)</td></tr>
   <tr><td><a href="https://github.com/jeetchoudharidev/Cinematch-movie_recommender">CineMatch</a></td><td>Matches similar films from plot, genre, keyword, cast, and director vectors (<a href="https://cinematch-jeet.streamlit.app/">live</a>)</td><td>Porter Stemmer + Cosine Similarity</td></tr>
   <tr><td><a href="https://github.com/jeetchoudharidev/doc-extracter">Document Extractor</a></td><td>Extracts reading-order lines and structured tables from PDFs, DOCX files, and scanned images locally</td><td>Tesseract OCR + layout geometry pipeline</td></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/FieldProofAI">FieldProofAI</a></td><td>AI / Machine Learning repository synced automatically from GitHub</td><td>AI / ML</td></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/Movie_Review_Receiver_and_Rater-ML-">Movie_Review_Receiver_and_Rater-ML-</a></td><td>AI / Machine Learning repository synced automatically from GitHub</td><td>Jupyter Notebook</td></tr>
 </table>
+<!-- AUTO:AI_PROJECTS:END -->
 
 <p align="center"><img src="assets/divider.svg" width="200" alt=""></p>
 
@@ -117,14 +136,16 @@
   <a href="https://github.com/search?q=is%3Apr+author%3Ajeetchoudharidev+is%3Aopen+-user%3Ajeetchoudharidev&type=pullrequests"><img src="https://img.shields.io/github/issues-search?query=is%3Apr%20author%3Ajeetchoudharidev%20is%3Aopen%20-user%3Ajeetchoudharidev&label=in%20review&style=for-the-badge&labelColor=090814&color=22d3ee" alt="PRs in review"></a>
 </p>
 
+<!-- AUTO:PRS:START -->
 <table align="center">
   <tr><th>Project</th><th>Contribution</th><th>Status</th></tr>
-  <tr><td><a href="https://github.com/hariomphulre/Farmmate">hariomphulre/Farmmate</a></td><td><a href="https://github.com/hariomphulre/Farmmate/pull/15">made simpler suggestion bars</a></td><td><img src="https://img.shields.io/github/pulls/detail/state/hariomphulre/Farmmate/15?style=flat-square&label=" alt="status"></td></tr>
-  <tr><td><a href="https://github.com/hariomphulre/Farmmate">hariomphulre/Farmmate</a></td><td><a href="https://github.com/hariomphulre/Farmmate/pull/14">added voice to text and suggestion bar</a></td><td><img src="https://img.shields.io/github/pulls/detail/state/hariomphulre/Farmmate/14?style=flat-square&label=" alt="status"></td></tr>
-  <tr><td><a href="https://github.com/hariomphulre/Farmmate">hariomphulre/Farmmate</a></td><td><a href="https://github.com/hariomphulre/Farmmate/pull/10">Add crop recommendation dataset</a></td><td><img src="https://img.shields.io/github/pulls/detail/state/hariomphulre/Farmmate/10?style=flat-square&label=" alt="status"></td></tr>
-  <tr><td><a href="https://github.com/hariomphulre/Farmmate">hariomphulre/Farmmate</a></td><td><a href="https://github.com/hariomphulre/Farmmate/pull/9">Add disease detection models</a></td><td><img src="https://img.shields.io/github/pulls/detail/state/hariomphulre/Farmmate/9?style=flat-square&label=" alt="status"></td></tr>
-  <tr><td><a href="https://github.com/hariomphulre/Farmmate">hariomphulre/Farmmate</a></td><td><a href="https://github.com/hariomphulre/Farmmate/pull/8">update dashboard UI</a></td><td><img src="https://img.shields.io/github/pulls/detail/state/hariomphulre/Farmmate/8?style=flat-square&label=" alt="status"></td></tr>
+  <tr><td><a href="https://github.com/hariomphulre/Farmmate">hariomphulre/Farmmate</a></td><td><a href="https://github.com/hariomphulre/Farmmate/pull/15">made simpler suggestion bars</a></td><td><img src="https://img.shields.io/github/pulls/detail/state/hariomphulre/Farmmate/15?style=flat-square&label=" alt="merged"></td></tr>
+  <tr><td><a href="https://github.com/hariomphulre/Farmmate">hariomphulre/Farmmate</a></td><td><a href="https://github.com/hariomphulre/Farmmate/pull/14">added the voice to text and the suggestion bar</a></td><td><img src="https://img.shields.io/github/pulls/detail/state/hariomphulre/Farmmate/14?style=flat-square&label=" alt="merged"></td></tr>
+  <tr><td><a href="https://github.com/hariomphulre/Farmmate">hariomphulre/Farmmate</a></td><td><a href="https://github.com/hariomphulre/Farmmate/pull/10">Add crop recommendation dataset</a></td><td><img src="https://img.shields.io/github/pulls/detail/state/hariomphulre/Farmmate/10?style=flat-square&label=" alt="merged"></td></tr>
+  <tr><td><a href="https://github.com/hariomphulre/Farmmate">hariomphulre/Farmmate</a></td><td><a href="https://github.com/hariomphulre/Farmmate/pull/9">Add Disease detection models</a></td><td><img src="https://img.shields.io/github/pulls/detail/state/hariomphulre/Farmmate/9?style=flat-square&label=" alt="merged"></td></tr>
+  <tr><td><a href="https://github.com/hariomphulre/Farmmate">hariomphulre/Farmmate</a></td><td><a href="https://github.com/hariomphulre/Farmmate/pull/8">update dashboard UI</a></td><td><img src="https://img.shields.io/github/pulls/detail/state/hariomphulre/Farmmate/8?style=flat-square&label=" alt="merged"></td></tr>
 </table>
+<!-- AUTO:PRS:END -->
 
 <p align="center"><img src="assets/divider.svg" width="200" alt=""></p>
 
@@ -141,9 +162,20 @@
 
 <h3 align="center">Problem Solving</h3>
 
+<!-- AUTO:LEETCODE:START -->
 <p align="center">
-  <a href="https://leetcode.com/u/jeetchoudhari18/"><img src="assets/leetcode.svg" width="440" alt="LeetCode: jeetchoudhari18"></a>
+  <a href="https://leetcode.com/u/jeetchoudhari18/"><img src="assets/leetcode.svg" width="500" alt="LeetCode: jeetchoudhari18"></a>
 </p>
+
+<table align="center">
+  <tr><th>Recent Accepted Question</th><th>Lang</th><th>Solved</th></tr>
+  <tr><td><a href="https://leetcode.com/problems/find-center-of-star-graph/">Find Center of Star Graph</a></td><td><code>C++</code></td><td><code>2026-12-31</code></td></tr>
+  <tr><td><a href="https://leetcode.com/problems/kth-distinct-string-in-an-array/">Kth Distinct String in an Array</a></td><td><code>C++</code></td><td><code>2026-12-30</code></td></tr>
+  <tr><td><a href="https://leetcode.com/problems/maximum-profit-from-valid-topological-order-in-dag/">Maximum Profit from Valid Topological Order in DAG</a></td><td><code>C++</code></td><td><code>2026-12-29</code></td></tr>
+  <tr><td><a href="https://leetcode.com/problems/maximum-69-number/">Maximum 69 Number</a></td><td><code>C++</code></td><td><code>2026-12-29</code></td></tr>
+  <tr><td><a href="https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/">Minimum Lights to Illuminate a Road</a></td><td><code>C++</code></td><td><code>2026-12-28</code></td></tr>
+</table>
+<!-- AUTO:LEETCODE:END -->
 
 <p align="center"><img src="assets/divider.svg" width="200" alt=""></p>
 

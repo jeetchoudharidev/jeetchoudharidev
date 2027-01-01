@@ -2,7 +2,7 @@ name: Update profile SVGs
 
 on:
   schedule:
-    - cron: "23 */4 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -20,6 +20,7 @@ concurrency:
 
 jobs:
   update:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -28,17 +29,17 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Regenerate profile SVGs from GitHub and LeetCode data
+      - name: Regenerate profile SVGs and README sections
         run: python scripts/update.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USER: ${{ github.repository_owner }}
-      - name: Commit and push updated assets
+      - name: Commit and push updated assets and README
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets
+          git add assets README.md
           git diff --cached --quiet && exit 0
-          git commit -m "chore: update profile SVGs"
+          git commit -m "chore: update profile stats, projects and LeetCode"
           git pull --rebase
           git push

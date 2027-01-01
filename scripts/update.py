@@ -232,6 +232,34 @@ def streaks(history):
     }
 
 
+def _gh_headers(token=None):
+    h = {"User-Agent": "Mozilla/5.0 (jeet-profile-updater)", "Accept": "application/vnd.github+json"}
+    if token:
+        h["Authorization"] = f"Bearer {token}"
+    return h
+
+
+def _fetch_external_prs(token=None):
+    """Fetch recent public pull requests opened on external repositories."""
+    try:
+        q = f"is:pr author:{USER} -user:{USER} is:public"
+        url = "https://api.github.com/search/issues?q=" + urllib.parse.quote(q) + "&sort=updated&order=desc&per_page=10"
+        items = json.loads(_http_get(url, _gh_headers(token))).get("items", [])
+        prs = []
+        for item in items:
+            repo = "/".join(item["repository_url"].split("/")[-2:])
+            pr_info = item.get("pull_request") or {}
+            state = "merged" if pr_info.get("merged_at") else ("open" if item.get("state") == "open" else "closed")
+            prs.append({
+                "repo": repo, "number": item["number"], "title": item["title"],
+                "url": item["html_url"], "state": state, "updated": (item.get("updated_at") or "")[:10],
+            })
+        return prs
+    except Exception as problem:
+        print(f"External PR lookup skipped: {type(problem).__name__}")
+        return None
+
+
 def fetch_graphql():
     mine, own = f"author:{USER} is:public", f"user:{USER} is:public"
     searches = {
@@ -247,11 +275,13 @@ def fetch_graphql():
         + """
       user(login:$u){createdAt followers{totalCount} following{totalCount} issueComments{totalCount}
         starredRepositories{totalCount} watching(privacy:PUBLIC){totalCount}
+        pinnedItems(first:5,types:REPOSITORY){nodes{... on Repository{name}}}
         year:repositoriesContributedTo(privacy:PUBLIC,contributionTypes:[COMMIT,PULL_REQUEST]){totalCount}
         ever:repositoriesContributedTo(privacy:PUBLIC,includeUserRepositories:true,contributionTypes:[COMMIT,ISSUE,PULL_REQUEST,REPOSITORY]){totalCount}
-        repositories(first:100,ownerAffiliations:OWNER,privacy:PUBLIC){totalCount totalDiskUsage
-          nodes{name isFork stargazerCount forkCount watchers{totalCount} releases{totalCount}
-            pushedAt primaryLanguage{name} licenseInfo{spdxId}
+        repositories(first:100,ownerAffiliations:OWNER,privacy:PUBLIC,orderBy:{field:PUSHED_AT,direction:DESC}){totalCount totalDiskUsage
+          nodes{name url isFork stargazerCount forkCount watchers{totalCount} releases{totalCount}
+            description homepageUrl pushedAt primaryLanguage{name} licenseInfo{spdxId}
+            repositoryTopics(first:6){nodes{topic{name}}}
             languages(first:30){edges{size node{name}}}}}
         contributionsCollection{contributionYears contributionCalendar{totalContributions
           weeks{contributionDays{date weekday contributionCount contributionLevel}}}}}}""",
@@ -289,6 +319,11 @@ def fetch_graphql():
             "forks": repo["forkCount"],
             "lang": (repo["primaryLanguage"] or {}).get("name") or "Code",
             "pushed": (repo["pushedAt"] or "")[:10],
+            "desc": (repo.get("description") or "").strip(),
+            "homepage": (repo.get("homepageUrl") or "").strip(),
+            "topics": [t["topic"]["name"] for t in (repo.get("repositoryTopics") or {}).get("nodes", [])],
+            "fork": bool(repo["isFork"]),
+            "url": repo.get("url") or f"https://github.com/{USER}/{repo['name']}",
         }
         name = (repo["licenseInfo"] or {}).get("spdxId")
         if name and name != "NOASSERTION":
@@ -315,6 +350,8 @@ def fetch_graphql():
         "releases": sum(r["releases"]["totalCount"] for r in repos),
         "licence": max(licences, key=licences.get) if licences else None,
         "languages": langs, "repo_meta": repo_meta,
+        "pinned": [n["name"] for n in (user.get("pinnedItems") or {}).get("nodes", []) if n],
+        "external_prs": _fetch_external_prs(_token()),
         "total": year["contributionCalendar"]["totalContributions"],
         "total_ever": sum(history.values()),
         "since": min((d for d in history if history[d]), default=days[-1]["date"]),
@@ -347,14 +384,15 @@ def _parse_contributions_html(html_text):
 
 def fetch_public():
     """Unauthenticated fallback using public REST APIs and contribution HTML."""
-    user = json.loads(_http_get(f"https://api.github.com/users/{USER}", {"Accept": "application/vnd.github+json"}))
-    repos = json.loads(_http_get(f"https://api.github.com/users/{USER}/repos?per_page=100", {"Accept": "application/vnd.github+json"}))
-    starred = json.loads(_http_get(f"https://api.github.com/users/{USER}/starred?per_page=100", {"Accept": "application/vnd.github+json"}))
+    hdr = _gh_headers()
+    user = json.loads(_http_get(f"https://api.github.com/users/{USER}", hdr))
+    repos = json.loads(_http_get(f"https://api.github.com/users/{USER}/repos?per_page=100&sort=pushed", hdr))
+    starred = json.loads(_http_get(f"https://api.github.com/users/{USER}/starred?per_page=100", hdr))
 
     def search_count(q):
         try:
             url = "https://api.github.com/search/issues?q=" + urllib.parse.quote(q) + "&per_page=1"
-            return json.loads(_http_get(url, {"Accept": "application/vnd.github+json"}))["total_count"]
+            return json.loads(_http_get(url, hdr))["total_count"]
         except Exception:
             return 0
 
@@ -394,13 +432,18 @@ def fetch_public():
         repo_meta[r["name"]] = {
             "stars": r["stargazers_count"], "forks": r["forks_count"],
             "lang": r["language"] or "Code", "pushed": (r["pushed_at"] or "")[:10],
+            "desc": (r.get("description") or "").strip(),
+            "homepage": (r.get("homepage") or "").strip(),
+            "topics": r.get("topics") or [],
+            "fork": bool(r.get("fork")),
+            "url": r.get("html_url") or f"https://github.com/{USER}/{r['name']}",
         }
         lic = (r.get("license") or {}).get("spdx_id")
         if lic and lic != "NOASSERTION":
             licences[lic] = licences.get(lic, 0) + 1
         if not r.get("fork"):
             try:
-                rl = json.loads(_http_get(r["languages_url"], {"Accept": "application/vnd.github+json"}))
+                rl = json.loads(_http_get(r["languages_url"], hdr))
                 for k, v in rl.items():
                     langs[k] = langs.get(k, 0) + v
             except Exception:
@@ -424,6 +467,7 @@ def fetch_public():
         "releases": 0,
         "licence": max(licences, key=licences.get) if licences else None,
         "languages": langs, "repo_meta": repo_meta,
+        "pinned": [], "external_prs": _fetch_external_prs(),
         "total": sum(d["n"] for d in trailing),
         "total_ever": sum(history.values()),
         "since": min((d for d in history if history[d]), default=user["created_at"][:10]),
@@ -439,46 +483,123 @@ def fetch():
 
 
 # ---------------------------------------------------------------- LeetCode
-def get_json(url, body=None):
-    headers = {"User-Agent": "Mozilla/5.0 (jeet-profile-updater)", "Content-Type": "application/json", "Referer": url}
-    req = urllib.request.Request(url, json.dumps(body).encode() if body else None, headers)
+def get_json(url, body=None, headers=None):
+    hdr = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36", "Content-Type": "application/json", "Referer": f"https://leetcode.com/u/{LEETCODE}/"}
+    if headers:
+        hdr.update(headers)
+    req = urllib.request.Request(url, json.dumps(body).encode() if body else None, hdr)
     with urllib.request.urlopen(req, timeout=20) as res:
         return json.load(res)
 
 
-def leetcode():
+_LC_LANG = {"cpp": "C++", "python3": "Python", "python": "Python", "java": "Java", "javascript": "JS", "typescript": "TS", "c": "C", "golang": "Go", "rust": "Rust"}
+
+
+def _clean_recent(subs):
+    seen, out = set(), []
+    for s in subs or []:
+        if s.get("statusDisplay", "Accepted") != "Accepted":
+            continue
+        slug = s.get("titleSlug") or ""
+        if not slug or slug in seen:
+            continue
+        seen.add(slug)
+        ts = s.get("timestamp")
+        try:
+            solved_at = dt.datetime.fromtimestamp(int(ts), dt.timezone.utc).strftime("%Y-%m-%d")
+        except Exception:
+            solved_at = ""
+        out.append({
+            "title": s.get("title", slug), "slug": slug,
+            "lang": _LC_LANG.get(s.get("lang", ""), s.get("lang", "")), "date": solved_at,
+        })
+        if len(out) >= 5:
+            break
+    return out
+
+
+def _lc_faisal():
+    d = get_json(f"https://leetcode-api-faisalshohag.vercel.app/{LEETCODE}")
+    if "totalSolved" not in d:
+        raise ValueError("Missing totalSolved")
+    return {
+        "solved": d["totalSolved"], "easy": d["easySolved"], "medium": d["mediumSolved"], "hard": d["hardSolved"],
+        "ranking": d.get("ranking") or 0, "recent": _clean_recent(d.get("recentSubmissions")),
+    }
+
+
+def _lc_alfa():
+    s = get_json(f"https://alfa-leetcode-api.onrender.com/{LEETCODE}/solved")
+    if "solvedProblem" not in s:
+        raise ValueError("Missing solvedProblem")
+    try:
+        ac = get_json(f"https://alfa-leetcode-api.onrender.com/{LEETCODE}/acSubmission?limit=10").get("submission", [])
+    except Exception:
+        ac = []
+    return {
+        "solved": s["solvedProblem"], "easy": s["easySolved"], "medium": s["mediumSolved"], "hard": s["hardSolved"],
+        "ranking": 0, "recent": _clean_recent(ac),
+    }
+
+
+def _lc_graphql():
     data = get_json(
         "https://leetcode.com/graphql",
         {
             "variables": {"u": LEETCODE},
             "query": """query($u:String!){
-              matchedUser(username:$u){submitStatsGlobal{acSubmissionNum{difficulty count}}}
-              userContestRanking(username:$u){rating}}""",
+              matchedUser(username:$u){submitStatsGlobal{acSubmissionNum{difficulty count}} profile{ranking}}
+              recentAcSubmissionList(username:$u,limit:10){title titleSlug timestamp lang}}""",
         },
     )["data"]
     n = {d["difficulty"]: d["count"] for d in data["matchedUser"]["submitStatsGlobal"]["acSubmissionNum"]}
-    contest = data["userContestRanking"]
     return {
         "solved": n["All"], "easy": n["Easy"], "medium": n["Medium"], "hard": n["Hard"],
-        "big": f"{n['All']:,}", "label": "solved",
-        "rows": [("Easy", n["Easy"]), ("Medium", n["Medium"]), ("Hard", n["Hard"])]
-        + ([("Contest", round(contest["rating"]))] if contest else []),
+        "ranking": (data["matchedUser"].get("profile") or {}).get("ranking") or 0,
+        "recent": _clean_recent(data.get("recentAcSubmissionList")),
     }
 
 
+def leetcode():
+    """Fetch solved counts and recent accepted submissions using resilient multi-API fallback."""
+    last_err = None
+    for provider in (_lc_faisal, _lc_alfa, _lc_graphql):
+        try:
+            raw = provider()
+            rows = [("Easy", raw["easy"]), ("Medium", raw["medium"]), ("Hard", raw["hard"])]
+            return {**raw, "big": f"{raw['solved']:,}", "label": "solved", "rows": rows}
+        except Exception as err:
+            last_err = err
+    raise last_err
+
+
 def leetcode_card(data):
-    w, h = 440, 142
+    recent = data.get("recent", [])[:3]
+    w, h = 500, 148 + (26 + len(recent) * 26 if recent else 0)
     body = panel(w, h, "leetcode")
     logo = ICONS["logos"]["LeetCode"]
     body += f"<svg x='24' y='20' width='20' height='20' viewBox='{logo['box']}'>{logo['art']}</svg>"
-    body += text(52, 36, "LeetCode", 19, 700, CREAM) + text(w - 24, 36, LEETCODE, 13.5, 500, MUTED, "end")
+    body += text(52, 36, "LeetCode", 19, 700, CREAM)
+    right_tag = f"{LEETCODE} · #{short(data['ranking'])}" if data.get("ranking") else LEETCODE
+    body += text(w - 24, 36, right_tag, 13, 500, MUTED, "end")
     body += text(24, 82, data["big"], 36, 700, CREAM) + text(24, 104, "Problems solved", 13, 500, MUTED)
     x = w - 24
-    diff_colors = {"Easy": "#22d3ee", "Medium": "#9d5cff", "Hard": "#d946ef", "Contest": CREAM}
+    diff_colors = {"Easy": "#22d3ee", "Medium": "#9d5cff", "Hard": "#d946ef"}
     for name, value in reversed(data["rows"]):
         body += text(x, 80, value, 19, 700, diff_colors.get(name, CREAM), "end") + text(x, 102, name, 12.5, 500, MUTED, "end")
-        x -= max(width(value, 19, 700), width(name, 12.5)) + 16
+        x -= max(width(value, 19, 700), width(name, 12.5)) + 18
     body += bar(24, 118, w - 48, [(data["easy"], "#22d3ee"), (data["medium"], "#9d5cff"), (data["hard"], "#d946ef")])
+    if recent:
+        body += f"<path d='M24 140H{w - 24}' stroke='{LINE}' stroke-width='1.2' fill='none'/>"
+        body += text(24, 160, "Recent accepted", 13, 700, CYAN)
+        for i, q in enumerate(recent):
+            y = 186 + i * 26
+            body += f"<path d='M29 {y - 9:.1f}l4 4.5-4 4.5-4-4.5z' fill='{VIOLET if i % 2 else CYAN}'/>"
+            date_s = q["date"][5:] if q.get("date") else ""
+            meta_s = f"{q['lang']}  ·  {date_s}".strip(" ·") if date_s else q.get("lang", "")
+            mw = width(meta_s, 12, 500)
+            body += text(42, y, clip(q["title"], 13.5, w - 76 - mw), 13.5, 500, CREAM)
+            body += text(w - 24, y, meta_s, 12, 500, MUTED, "end")
     return svg(
         w, h,
         f"LeetCode: {LEETCODE}, {data['solved']} solved (Easy {data['easy']}, Medium {data['medium']}, Hard {data['hard']})",
@@ -950,14 +1071,117 @@ def divider():
     )
 
 
-# ---------------------------------------------------------------- 5 Cyber Project Cards
-PROJECTS = [
-    ("dsa-gpt", "DSA-GPT", "DSA-GPT", "TRANSFORMER · QLORA", "C++17 Verified AI", "Python", VIOLET, CYAN),
-    ("oceanwatch", "OceanWatch", "OceanWatch", "SAR VISION · DRIFT", "Oil-Spill Attribution", "TypeScript", CYAN, PURPLE),
-    ("wallet-risk", "wallet-risk-scorer", "Wallet Risk", "GNN · XGBOOST · SHAP", "Crypto Fraud Scoring", "Python", VIOLET, "#818cf8"),
-    ("incident", "cloud-incident-tracker", "Incident Hub", "MERN · TELEMETRY", "Cloud Outage Ops", "JavaScript", "#38bdf8", VIOLET),
-    ("compliance", "ComplianceAudito", "Compliance", "OPENENV · GDPR/CCPA", "Policy Audit Agent", "Python", PURPLE, CYAN),
-]
+# ---------------------------------------------------------------- Projects & Auto-Synced README
+DEFAULT_VAULT = ["DSA-GPT", "OceanWatch", "wallet-risk-scorer", "cloud-incident-tracker", "ComplianceAudito"]
+NOISE_REPOS = {"WorkingProj", "lab_ai_practical", "pythonproject", "web_devp"}
+AI_KEYWORDS = re.compile(r"(?i:\b(?:ai|ml|gpt|llm|vision|ocr|neural|torch|transformer|rag|agent|model|classifier|recommender|deep[- ]?learning|nlp)\b)|[a-z](?:AI|ML)\b")
+
+CURATED_META = {
+    "DSA-GPT": {
+        "slug": "dsa-gpt", "title": "DSA-GPT", "tag": "TRANSFORMER · QLORA", "subtitle": "C++17 Verified AI",
+        "challenge": "Compiler-verified DSA reasoning", "stack": "Python, PyTorch, QLoRA, C++17",
+        "fallback_lang": "Python", "art": "dsa-gpt", "colors": (VIOLET, CYAN), "ai": True,
+        "ai_what": "Generates algorithmic intuition, complexity analysis, and locally <code>g++</code>-verified C++17 code with hybrid compile-repair",
+        "ai_models": "5.80M custom Transformer + Qwen2.5-Coder-1.5B QLoRA",
+    },
+    "OceanWatch": {
+        "slug": "oceanwatch", "title": "OceanWatch", "tag": "SAR VISION · DRIFT", "subtitle": "Oil-Spill Attribution",
+        "challenge": "Oil spills &amp; dark vessels at sea", "stack": "TypeScript, Python, PyTorch",
+        "fallback_lang": "TypeScript", "art": "oceanwatch", "colors": (CYAN, PURPLE), "ai": True,
+        "ai_what": "Detects oil slicks in Sentinel-1 SAR radar imagery, models backward/forward drift, and ranks candidate vessels",
+        "ai_models": "U-Net + SAR vessel detector", "homepage": "https://ocean-spill.vercel.app",
+    },
+    "wallet-risk-scorer": {
+        "slug": "wallet-risk", "title": "Wallet Risk", "tag": "GNN · XGBOOST · SHAP", "subtitle": "Crypto Fraud Scoring",
+        "challenge": "Crypto cyber-fraud wallet triage", "stack": "XGBoost, LightGBM, PyTorch GCN, FastAPI",
+        "fallback_lang": "Python", "art": "wallet-risk", "colors": (VIOLET, "#818cf8"), "ai": True,
+        "ai_what": "Benchmarks graph-topology features on Elliptic++ transactions, calibrates scores, and surfaces TreeSHAP risk drivers",
+        "ai_models": "XGBoost, LightGBM, 2-layer GCN, TreeSHAP",
+    },
+    "cloud-incident-tracker": {
+        "slug": "incident", "title": "Incident Hub", "tag": "MERN · TELEMETRY", "subtitle": "Cloud Outage Ops",
+        "challenge": "Cloud outage lifecycle &amp; telemetry", "stack": "MongoDB, Express, React, Node.js",
+        "fallback_lang": "JavaScript", "art": "incident", "colors": ("#38bdf8", VIOLET), "ai": False,
+    },
+    "ComplianceAudito": {
+        "slug": "compliance", "title": "Compliance", "tag": "OPENENV · GDPR/CCPA", "subtitle": "Policy Audit Agent",
+        "challenge": "GDPR / CCPA document auditing", "stack": "OpenEnv, Python, Docker",
+        "fallback_lang": "Python", "art": "compliance", "colors": (PURPLE, CYAN), "ai": True,
+        "ai_what": "Evaluates policy clauses in an OpenEnv auditing loop with binary and weighted F1 compliance graders",
+        "ai_models": "OpenEnv RL / LLM auditing environment",
+    },
+    "quick-comment-analyzer-chromeextension": {
+        "title": "Quick Comment Analyzer", "fallback_lang": "Python", "ai": True,
+        "ai_what": "Scores selected webpage text from a Chrome context menu with sentiment labels and probability confidence",
+        "ai_models": "TF-IDF + Logistic Regression (scikit-learn)",
+        "homepage": "https://quick-comment-analyzer-chromeextension.onrender.com/",
+    },
+    "Cinematch-movie_recommender": {
+        "title": "CineMatch", "fallback_lang": "Python", "ai": True,
+        "ai_what": "Matches similar films from plot, genre, keyword, cast, and director vectors",
+        "ai_models": "Porter Stemmer + Cosine Similarity",
+        "homepage": "https://cinematch-jeet.streamlit.app/",
+    },
+    "doc-extracter": {
+        "title": "Document Extractor", "fallback_lang": "Python", "ai": True,
+        "ai_what": "Extracts reading-order lines and structured tables from PDFs, DOCX files, and scanned images locally",
+        "ai_models": "Tesseract OCR + layout geometry pipeline",
+    },
+}
+
+
+def _slugify(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "repo"
+
+
+def _infer_art_theme(name, info):
+    blob = f"{name} {info.get('desc', '')} {' '.join(info.get('topics', []))}".lower()
+    if any(k in blob for k in ("ocean", "sar", "vision", "image", "cv", "mnist")):
+        return "oceanwatch", (CYAN, PURPLE)
+    if any(k in blob for k in ("risk", "fraud", "wallet", "sec", "graph")):
+        return "wallet-risk", (VIOLET, "#818cf8")
+    if any(k in blob for k in ("cloud", "incident", "ops", "tracker", "server", "api")):
+        return "incident", ("#38bdf8", VIOLET)
+    if any(k in blob for k in ("audit", "compliance", "doc", "policy")):
+        return "compliance", (PURPLE, CYAN)
+    return "dsa-gpt", (VIOLET, CYAN)
+
+
+def _vault_entries(data):
+    """Build 5 Build Vault items: honors GitHub pinned repos first, filling from defaults."""
+    meta = data.get("repo_meta", {})
+    names = []
+    for n in list(data.get("pinned", [])) + DEFAULT_VAULT:
+        if n not in names and (n in CURATED_META or n in meta):
+            names.append(n)
+        if len(names) == 5:
+            break
+    entries = []
+    for name in names:
+        cur = CURATED_META.get(name, {})
+        info = meta.get(name, {})
+        art, colors = (cur["art"], cur["colors"]) if "art" in cur else _infer_art_theme(name, info)
+        lang = info.get("lang")
+        if not lang or lang == "Code":
+            lang = cur.get("fallback_lang", "Code")
+        desc = info.get("desc") or cur.get("challenge") or f"{name} software build"
+        homepage = info.get("homepage") or cur.get("homepage") or ""
+        entries.append({
+            "repo": name,
+            "slug": cur.get("slug") or _slugify(name),
+            "title": cur.get("title") or name,
+            "tag": cur.get("tag") or f"{lang.upper()} · GITHUB",
+            "subtitle": cur.get("subtitle") or clip(desc, 15.5, 220),
+            "challenge": cur.get("challenge") or esc(desc),
+            "stack": cur.get("stack") or ", ".join(([lang] if lang != "Code" else []) + [t.upper() for t in info.get("topics", [])[:3]]) or lang,
+            "lang": lang,
+            "stars": info.get("stars", 0),
+            "url": info.get("url") or f"https://github.com/{USER}/{name}",
+            "homepage": homepage,
+            "art": art,
+            "colors": colors,
+        })
+    return entries
 
 
 def _project_art(slug, a, b):
@@ -1024,37 +1248,29 @@ def _project_art(slug, a, b):
     return doc + beam + badge
 
 
-def project_card(slug, repo_name, title, tag, subtitle, fallback_lang, a, b, meta):
+def project_card(entry):
     w, h = 320, 320
-    info = meta.get(repo_name, {})
-    lang = info.get("lang")
-    if not lang or lang == "Code":
-        lang = fallback_lang
-    stars = info.get("stars", 0)
+    a, b = entry["colors"]
     css = (
         ".p{animation:p 3.2s ease-in-out infinite}@keyframes p{0%,100%{opacity:.65}50%{opacity:1}}"
         ".rot{transform-origin:160px 134px;animation:rot 8s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}"
         ".scan{animation:scan 3.6s ease-in-out infinite}@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(82px)}}"
     )
-    body = panel(w, h, slug, rx=16)
-    # HUD corner brackets
+    body = panel(w, h, entry["slug"], rx=16)
     body += (
         f"<path d='M16 32V16h16M304 32V16h-16M16 288v16h16M304 288v16h-16' "
         f"fill='none' stroke='{CYAN}' stroke-opacity='.45' stroke-width='1.8' stroke-linecap='round'/>"
     )
-    # Top tag pill
-    pill_w = width(tag, 12, 700) + 24
+    pill_w = width(entry["tag"], 12, 700) + 24
     body += f"<rect x='{160 - pill_w / 2:.1f}' y='20' width='{pill_w:.1f}' height='24' rx='12' fill='{SURFACE}' stroke='{a}' stroke-opacity='.75'/>"
-    body += text(160, 36.5, tag, 12, 700, CREAM, "middle")
-    # Center cyber art
-    body += f"<g transform='translate(0 -6)'>{_project_art(slug, a, b)}</g>"
-    # Bottom title & live metadata bar
+    body += text(160, 36.5, entry["tag"], 12, 700, CREAM, "middle")
+    body += f"<g transform='translate(0 -6)'>{_project_art(entry['art'], a, b)}</g>"
     body += f"<rect x='14' y='214' width='292' height='92' rx='11' fill='{SURFACE}' fill-opacity='.94' stroke='{LINE}'/>"
-    body += text(160, 245, title, 24, 700, CREAM, "middle")
-    body += text(160, 271, subtitle, 15.5, 500, MUTED, "middle")
-    footer_s = f"{lang}  ·  {stars} star{'' if stars == 1 else 's'}"
+    body += text(160, 245, clip(entry["title"], 24, 268), 24, 700, CREAM, "middle")
+    body += text(160, 271, clip(entry["subtitle"], 15.5, 268), 15.5, 500, MUTED, "middle")
+    footer_s = f"{entry['lang']}  ·  {entry['stars']} star{'' if entry['stars'] == 1 else 's'}"
     body += text(160, 295, footer_s, 14, 700, b, "middle")
-    return svg(w, h, f"{title}: {subtitle} ({tag})", body, css)
+    return svg(w, h, f"{entry['title']}: {entry['subtitle']} ({entry['tag']})", body, css)
 
 
 # ---------------------------------------------------------------- Tech Stack
@@ -1113,10 +1329,163 @@ def tag_card():
     return svg(w, h, "jeetchoudharidev", body, css)
 
 
+def _hesc(value):
+    return str(value).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def _set_block(doc, tag, body):
+    pat = re.compile(rf"(<!-- AUTO:{tag}:START -->\r?\n).*?(\r?\n<!-- AUTO:{tag}:END -->)", re.S)
+    if not pat.search(doc):
+        return doc
+    return pat.sub(lambda m: f"{m.group(1)}{body}{m.group(2)}", doc, count=1)
+
+
+def _render_vault(vault):
+    cards = "\n".join(
+        f"  <a href=\"{e['url']}\"><img src=\"assets/card-{e['slug']}.svg\" width=\"19%\" alt=\"{_hesc(e['title'])}\"></a>"
+        for e in vault
+    )
+    rows = []
+    for e in vault:
+        live = f" (<a href=\"{e['homepage']}\">live</a>)" if e["homepage"] else ""
+        stars = f" · ★ {e['stars']}" if e["stars"] else ""
+        rows.append(
+            f"  <tr><td>{e['challenge']}</td><td><a href=\"{e['url']}\">{_hesc(e['title'])}</a>{live}</td>"
+            f"<td>{_hesc(e['stack'])}{stars}</td></tr>"
+        )
+    return (
+        f"<p align=\"center\">\n{cards}\n</p>\n\n"
+        f"<table align=\"center\">\n  <tr><th>Challenge</th><th>Build</th><th>Stack</th></tr>\n"
+        + "\n".join(rows)
+        + "\n</table>"
+    )
+
+
+def _render_latest_code(data):
+    meta = data.get("repo_meta", {})
+    candidates = [
+        (name, info) for name, info in meta.items()
+        if not info.get("fork") and name != USER and (name not in NOISE_REPOS or info.get("stars", 0) > 0)
+    ]
+    candidates.sort(key=lambda kv: kv[1].get("pushed", ""), reverse=True)
+    rows = []
+    for name, info in candidates[:5]:
+        cur = CURATED_META.get(name, {})
+        lang_raw = info.get("lang") or cur.get("fallback_lang") or "Code"
+        lang = lang_raw if lang_raw != "Code" else "Multi"
+        summary = _hesc(info.get("desc")) if info.get("desc") else (cur.get("challenge") or ("Active software build" if lang == "Multi" else f"Active {_hesc(lang)} build"))
+        live = f" (<a href=\"{info['homepage']}\">live</a>)" if info.get("homepage") else ""
+        stars = f" · ★ {info['stars']}" if info.get("stars") else ""
+        rows.append(
+            f"  <tr><td><a href=\"{info['url']}\">{_hesc(name)}</a>{live}</td>"
+            f"<td>{summary}</td><td>{_hesc(lang)}{stars}</td><td><code>{info.get('pushed', '')}</code></td></tr>"
+        )
+    if not rows:
+        return None
+    return (
+        "<table align=\"center\">\n"
+        "  <tr><th>Repository</th><th>Focus</th><th>Lang</th><th>Updated</th></tr>\n"
+        + "\n".join(rows)
+        + "\n</table>"
+    )
+
+
+def _render_ai_projects(data):
+    meta = data.get("repo_meta", {})
+    curated_ai = [
+        "DSA-GPT", "OceanWatch", "wallet-risk-scorer", "ComplianceAudito",
+        "quick-comment-analyzer-chromeextension", "Cinematch-movie_recommender", "doc-extracter",
+    ]
+    rows, seen = [], set()
+    for name in curated_ai:
+        seen.add(name)
+        cur, info = CURATED_META[name], meta.get(name, {})
+        url = info.get("url") or f"https://github.com/{USER}/{name}"
+        home = info.get("homepage") or cur.get("homepage") or ""
+        live = f" (<a href=\"{home}\">live</a>)" if home else ""
+        rows.append(f"  <tr><td><a href=\"{url}\">{_hesc(cur['title'])}</a></td><td>{cur['ai_what']}{live}</td><td>{cur['ai_models']}</td></tr>")
+    # Automatically include newly created non-fork AI/ML repositories not yet in curated_ai
+    extras = [
+        (name, info) for name, info in meta.items()
+        if name not in seen and not info.get("fork") and name != USER and name not in NOISE_REPOS
+        and AI_KEYWORDS.search(f"{name} {info.get('desc', '')} {' '.join(info.get('topics', []))}")
+    ]
+    extras.sort(key=lambda kv: kv[1].get("pushed", ""), reverse=True)
+    for name, info in extras[:4]:
+        desc = _hesc(info.get("desc")) or "AI / Machine Learning repository synced automatically from GitHub"
+        home = info.get("homepage") or ""
+        live = f" (<a href=\"{home}\">live</a>)" if home else ""
+        stack = ", ".join(info.get("topics", [])[:3]) or (info.get("lang") if info.get("lang") not in (None, "", "Code") else "AI / ML")
+        rows.append(f"  <tr><td><a href=\"{info['url']}\">{_hesc(name)}</a></td><td>{desc}{live}</td><td>{_hesc(stack)}</td></tr>")
+    return (
+        "<table align=\"center\">\n"
+        "  <tr><th>Project</th><th>What the AI does</th><th>Models &amp; Architecture</th></tr>\n"
+        + "\n".join(rows)
+        + "\n</table>"
+    )
+
+
+def _render_prs(data):
+    prs = data.get("external_prs")
+    if not prs:
+        return None
+    rows = []
+    for pr in prs[:10]:
+        repo, num = pr["repo"], pr["number"]
+        rows.append(
+            f"  <tr><td><a href=\"https://github.com/{repo}\">{_hesc(repo)}</a></td>"
+            f"<td><a href=\"{pr['url']}\">{_hesc(pr['title'])}</a></td>"
+            f"<td><img src=\"https://img.shields.io/github/pulls/detail/state/{repo}/{num}?style=flat-square&label=\" alt=\"{pr['state']}\"></td></tr>"
+        )
+    return (
+        "<table align=\"center\">\n"
+        "  <tr><th>Project</th><th>Contribution</th><th>Status</th></tr>\n"
+        + "\n".join(rows)
+        + "\n</table>"
+    )
+
+
+def _render_leetcode(lc_data):
+    hero = f"<p align=\"center\">\n  <a href=\"https://leetcode.com/u/{LEETCODE}/\"><img src=\"assets/leetcode.svg\" width=\"500\" alt=\"LeetCode: {LEETCODE}\"></a>\n</p>"
+    recent = (lc_data or {}).get("recent") or []
+    if not recent:
+        return hero
+    rows = "\n".join(
+        f"  <tr><td><a href=\"https://leetcode.com/problems/{q['slug']}/\">{_hesc(q['title'])}</a></td>"
+        f"<td><code>{_hesc(q.get('lang') or 'Code')}</code></td><td><code>{q.get('date', '')}</code></td></tr>"
+        for q in recent[:5]
+    )
+    return (
+        f"{hero}\n\n"
+        "<table align=\"center\">\n"
+        "  <tr><th>Recent Accepted Question</th><th>Lang</th><th>Solved</th></tr>\n"
+        f"{rows}\n"
+        "</table>"
+    )
+
+
+def update_readme(data, vault, lc_data):
+    readme_path = ROOT / "README.md"
+    if not readme_path.exists():
+        return
+    doc = readme_path.read_text(encoding="utf-8")
+    doc = _set_block(doc, "BUILD_VAULT", _render_vault(vault))
+    latest_block = _render_latest_code(data)
+    if latest_block:
+        doc = _set_block(doc, "LATEST_CODE", latest_block)
+    doc = _set_block(doc, "AI_PROJECTS", _render_ai_projects(data))
+    prs_block = _render_prs(data)
+    if prs_block:
+        doc = _set_block(doc, "PRS", prs_block)
+    if lc_data:
+        doc = _set_block(doc, "LEETCODE", _render_leetcode(lc_data))
+    readme_path.write_text(doc, encoding="utf-8")
+
+
 def main():
     data = fetch()
     OUT.mkdir(exist_ok=True)
-    meta = data.get("repo_meta", {})
+    vault = _vault_entries(data)
     pictures = {
         "avatar": avatar(),
         "stickers": stickers(),
@@ -1133,18 +1502,22 @@ def main():
         f"link-{name.lower()}": link_tile(name, kind, icon_key, i)
         for i, (name, kind, icon_key) in enumerate(LINKS)
     })
-    pictures.update({
-        f"card-{slug}": project_card(slug, repo_name, title, tag, subtitle, fallback_lang, a, b, meta)
-        for slug, repo_name, title, tag, subtitle, fallback_lang, a, b in PROJECTS
-    })
+    active_cards = {f"card-{e['slug']}" for e in vault}
+    for old_card in OUT.glob("card-*.svg"):
+        if old_card.stem not in active_cards:
+            old_card.unlink()
+    pictures.update({f"card-{e['slug']}": project_card(e) for e in vault})
+    lc_data = None
     try:
-        pictures["leetcode"] = leetcode_card(leetcode())
+        lc_data = leetcode()
+        pictures["leetcode"] = leetcode_card(lc_data)
     except Exception as problem:
         print(f"LeetCode skipped: {type(problem).__name__}")
     for name, picture in pictures.items():
         if picture:
             (OUT / f"{name}.svg").write_text(picture, encoding="utf-8")
-    summary = {k: v for k, v in data.items() if k not in ("days", "languages", "repo_meta")}
+    update_readme(data, vault, lc_data)
+    summary = {k: v for k, v in data.items() if k not in ("days", "languages", "repo_meta", "external_prs")}
     print("Generated", len(pictures), "SVGs:", summary)
 
 
