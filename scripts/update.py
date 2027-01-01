@@ -1058,16 +1058,126 @@ def link_tile(name, kind, icon_key, place):
 
 
 def divider():
-    body = "".join(
-        f"<path class='d' style='animation-delay:{abs(i) * 0.18:.2f}s' "
-        f"d='M{120 + i * 15} {12 - s}l{s * 0.72:.1f} {s}l-{s * 0.72:.1f} {s}l-{s * 0.72:.1f} -{s}z' "
-        f"fill='{cyber(1 - abs(i) / 7)}'/>"
-        for i in range(-6, 7)
-        for s in (9 - abs(i) * 1.1,)
+    """Cyber orbital rail divider featuring a stationary 9-body Solar System blinking sequentially in true space colors."""
+    w, h, cy = 846, 86, 43
+    # 9 bodies: 4 inner rocky left -> Sun center -> 4 outer giants right
+    bodies = [
+        ("Mercury", 215, 4.6, "#e7e5e4", "#a8a29e", "#57534e", "#e7e5e4"),
+        ("Venus",   267, 6.2, "#fef3c7", "#f59e0b", "#b45309", "#fde047"),
+        ("Earth",   319, 6.6, "#7dd3fc", "#2563eb", "#1e3a8a", "#38bdf8"),
+        ("Mars",    371, 5.2, "#fca5a5", "#ef4444", "#7f1d1d", "#f87171"),
+        ("Sun",     423, 11.2, "#fef9c3", "#f59e0b", "#ea580c", "#fbbf24"),
+        ("Jupiter", 475, 8.6, "#fef3c7", "#d97706", "#7c2d12", "#fb923c"),
+        ("Saturn",  527, 6.8, "#fef3c7", "#eab308", "#92400e", "#fde047"),
+        ("Uranus",  579, 6.2, "#cffafe", "#22d3ee", "#0e7490", "#67e8f9"),
+        ("Neptune", 631, 6.0, "#93c5fd", "#2563eb", "#1e1b4b", "#60a5fa"),
+    ]
+    defs = [
+        f"<linearGradient id='rail-l' gradientUnits='userSpaceOnUse' x1='14' y1='0' x2='158' y2='0'>"
+        f"<stop offset='0%' stop-color='{VIOLET}' stop-opacity='0'/>"
+        f"<stop offset='45%' stop-color='{VIOLET}' stop-opacity='.65'/>"
+        f"<stop offset='100%' stop-color='{VIOLET}' stop-opacity='1'/></linearGradient>",
+        f"<linearGradient id='rail-r' gradientUnits='userSpaceOnUse' x1='688' y1='0' x2='832' y2='0'>"
+        f"<stop offset='0%' stop-color='{CYAN}' stop-opacity='1'/>"
+        f"<stop offset='55%' stop-color='{CYAN}' stop-opacity='.65'/>"
+        f"<stop offset='100%' stop-color='{CYAN}' stop-opacity='0'/></linearGradient>",
+        f"<linearGradient id='capstroke' x1='0' y1='0' x2='1' y2='0'>"
+        f"<stop offset='0%' stop-color='{VIOLET}'/><stop offset='50%' stop-color='{PURPLE}'/><stop offset='100%' stop-color='{CYAN}'/></linearGradient>",
+        "<filter id='sbglow' x='-30%' y='-30%' width='160%' height='160%'><feGaussianBlur stdDeviation='2.4'/></filter>",
+        "<filter id='aura-s' x='-80%' y='-80%' width='260%' height='260%'><feGaussianBlur stdDeviation='4.2'/></filter>",
+    ]
+    for i, (name, x, r, hi, mid, lo, glow) in enumerate(bodies):
+        defs.append(
+            f"<radialGradient id='pb{i}' cx='35%' cy='32%' r='68%'>"
+            f"<stop offset='0%' stop-color='{hi}'/><stop offset='55%' stop-color='{mid}'/><stop offset='100%' stop-color='{lo}'/></radialGradient>"
+            f"<radialGradient id='pg{i}' cx='50%' cy='50%' r='50%'>"
+            f"<stop offset='0%' stop-color='{glow}' stop-opacity='.95'/><stop offset='45%' stop-color='{glow}' stop-opacity='.45'/><stop offset='100%' stop-color='{glow}' stop-opacity='0'/></radialGradient>"
+        )
+
+    # Tapering 2D polygon laser blades (nonzero bbox so SVG gradients + blur render vividly), orbital sweep arcs & capsule
+    body = (
+        f"<polygon points='14,{cy} 158,{cy - 3.2} 158,{cy + 3.2}' fill='url(#rail-l)' opacity='.55' filter='url(#sbglow)'/>"
+        f"<polygon points='14,{cy} 158,{cy - 1.1} 158,{cy + 1.1}' fill='url(#rail-l)'/>"
+        f"<polygon points='832,{cy} 688,{cy - 3.2} 688,{cy + 3.2}' fill='url(#rail-r)' opacity='.55' filter='url(#sbglow)'/>"
+        f"<polygon points='832,{cy} 688,{cy - 1.1} 688,{cy + 1.1}' fill='url(#rail-r)'/>"
+        f"<rect x='158' y='{cy - 15}' width='530' height='30' rx='15' fill='none' stroke='url(#capstroke)' stroke-width='3.8' opacity='.35' filter='url(#sbglow)'/>"
+        f"<rect x='158' y='{cy - 15}' width='530' height='30' rx='15' fill='{PANEL}' fill-opacity='.90' stroke='url(#capstroke)' stroke-width='1.55'/>"
+        f"<rect x='163' y='{cy - 11.5}' width='520' height='23' rx='11.5' fill='none' stroke='url(#capstroke)' stroke-width='.7' stroke-opacity='.34'/>"
+        # Orbital sweep arcs & crisp floating space sparkles matching cyber orbital motif
+        f"<path d='M202 {cy - 15}Q262 5 {322} {cy - 15}' fill='none' stroke='{VIOLET}' stroke-opacity='.72' stroke-width='1.2'/>"
+        f"<path d='M218 {cy + 15}Q268 79 {318} {cy + 15}' fill='none' stroke='{PURPLE}' stroke-opacity='.45' stroke-width='.95'/>"
+        f"<path d='M528 {cy - 15}Q578 7 {628} {cy - 15}' fill='none' stroke='{CYAN}' stroke-opacity='.45' stroke-width='.95'/>"
+        f"<path d='M524 {cy + 15}Q584 81 {644} {cy + 15}' fill='none' stroke='{CYAN}' stroke-opacity='.72' stroke-width='1.2'/>"
+        f"<circle cx='116' cy='{cy - 9}' r='2.1' fill='{VIOLET}' opacity='.88'/><circle cx='96' cy='{cy + 8}' r='1.3' fill='{VIOLET}' opacity='.6'/>"
+        f"<circle cx='286' cy='{cy + 27}' r='1.7' fill='{PURPLE}' opacity='.8'/><circle cx='556' cy='{cy - 27}' r='1.9' fill='{CYAN}' opacity='.85'/>"
+        f"<circle cx='730' cy='{cy + 9}' r='2.1' fill='{CYAN}' opacity='.88'/><circle cx='752' cy='{cy - 9}' r='1.3' fill='{CYAN}' opacity='.6'/>"
+    )
+
+    # Render each stationary celestial body (resting ambient layer + sequential blinking highlight layer)
+    for i, (name, x, r, hi, mid, lo, glow) in enumerate(bodies):
+        cid = f"cp_p{i}"
+        defs.append(f"<clipPath id='{cid}'><circle cx='{x}' cy='{cy}' r='{r:g}'/></clipPath>")
+        detail = ""
+        if name == "Mercury":
+            detail = f"<circle cx='{x - 1.5}' cy='{cy - 1}' r='1' fill='#57534e' opacity='.65'/><circle cx='{x + 1.4}' cy='{cy + 1.3}' r='.8' fill='#44403c' opacity='.6'/>"
+        elif name == "Venus":
+            detail = f"<path d='M{x - r} {cy - 1.2}Q{x} {cy + 1.6} {x + r} {cy - 0.8}' fill='none' stroke='#fef9c3' stroke-width='1.3' opacity='.45'/>"
+        elif name == "Earth":
+            detail = (
+                f"<path d='M{x - 3.5} {cy - 2}c1.4-.6 2.8.2 3.2 1.4.4 1.2-.5 2.4-1.8 2.8-1-.3-1.6-1.4-1.8-2.6z' fill='#22c55e' opacity='.9'/>"
+                f"<path d='M{x + 1.5} {cy - 3}c1.1.3 2 1.3 1.8 2.5-.8.8-2.2.6-2.4-.5z' fill='#4ade80' opacity='.85'/>"
+                f"<path d='M{x - 4} {cy - 4.2}Q{x} {cy - 2.6} {x + 4} {cy - 3.8}' fill='none' stroke='#ffffff' stroke-width='1.1' opacity='.55'/>"
+            )
+        elif name == "Mars":
+            detail = f"<circle cx='{x + 1.6}' cy='{cy + 1.2}' r='1.7' fill='#7f1d1d' opacity='.55'/><ellipse cx='{x}' cy='{cy - r + 1.1}' rx='2.2' ry='.8' fill='#fee2e2' opacity='.65'/>"
+        elif name == "Sun":
+            detail = f"<circle cx='{x}' cy='{cy}' r='{r * 0.56:.1f}' fill='#fefce8' opacity='.85'/>"
+        elif name == "Jupiter":
+            detail = (
+                f"<path d='M{x - r} {cy - 3.4}H{x + r}' stroke='#fef3c7' stroke-width='2.1' opacity='.72'/>"
+                f"<path d='M{x - r} {cy + 0.5}H{x + r}' stroke='#9a3412' stroke-width='2.2' opacity='.75'/>"
+                f"<path d='M{x - r} {cy + 4.0}H{x + r}' stroke='#fde68a' stroke-width='1.6' opacity='.68'/>"
+                f"<ellipse cx='{x + 2.4}' cy='{cy + 2.3}' rx='2.1' ry='1.3' fill='#ea580c' opacity='.9'/>"
+            )
+        elif name == "Uranus":
+            detail = f"<path d='M{x - r} {cy}H{x + r}' stroke='#cffafe' stroke-width='1.2' opacity='.45'/>"
+        elif name == "Neptune":
+            detail = f"<path d='M{x - r + 1} {cy - 1.5}Q{x} {cy - 0.2} {x + r - 1} {cy - 1.2}' fill='none' stroke='#93c5fd' stroke-width='1.2' opacity='.65'/>"
+
+        sphere = f"<circle cx='{x}' cy='{cy}' r='{r:g}' fill='url(#pb{i})'/><g clip-path='url(#{cid})'>{detail}</g>"
+        if name == "Saturn":
+            back_ring = f"<path d='M{x - 13.8} {cy + 2.8}A14 4 -16 0 1 {x + 13.8} {cy - 2.8}' fill='none' stroke='#d97706' stroke-width='2.2' opacity='.85'/>"
+            front_ring = f"<path d='M{x - 13.8} {cy + 2.8}A14 4 -16 0 0 {x + 13.8} {cy - 2.8}' fill='none' stroke='#fde68a' stroke-width='2.4' opacity='.95'/>"
+            art = back_ring + sphere + front_ring
+            ring_hi = f"<ellipse cx='{x}' cy='{cy}' rx='15.8' ry='5.8' transform='rotate(-16 {x} {cy})' fill='none' stroke='{glow}' stroke-width='1.0' opacity='.7'/>"
+        elif name == "Sun":
+            corona = f"<circle cx='{x}' cy='{cy}' r='{r + 3.2:.1f}' fill='none' stroke='#fbbf24' stroke-width='.9' stroke-opacity='.55'/>"
+            art = corona + sphere
+            ring_hi = f"<circle cx='{x}' cy='{cy}' r='{r + 3.4:.1f}' fill='none' stroke='{glow}' stroke-width='1.2' opacity='.85'/>"
+        elif name == "Uranus":
+            ring_u = f"<ellipse cx='{x}' cy='{cy}' rx='2.4' ry='{r + 3.2:.1f}' transform='rotate(14 {x} {cy})' fill='none' stroke='#a5f3fc' stroke-width='.9' opacity='.5'/>"
+            art = ring_u + sphere
+            ring_hi = f"<circle cx='{x}' cy='{cy}' r='{r + 2.4:.1f}' fill='none' stroke='{glow}' stroke-width='1.1' opacity='.75'/>"
+        else:
+            art = sphere
+            ring_hi = f"<circle cx='{x}' cy='{cy}' r='{r + 2.4:.1f}' fill='none' stroke='{glow}' stroke-width='1.2' opacity='.85'/>"
+
+        delay = 0.0 if i == 0 else -(9 - i)
+        bloom = f"<circle cx='{x}' cy='{cy}' r='{r * 2.5:.1f}' fill='url(#pg{i})' filter='url(#aura-s)'/>"
+        body += (
+            f"<g opacity='0.44'>{art}</g>"
+            f"<g class='sb' style='animation-delay:{delay:.1f}s'>{bloom}{art}{ring_hi}</g>"
+        )
+
+    css = (
+        ".sb{opacity:0;animation:sb 9s ease-in-out infinite}"
+        "@keyframes sb{0%,100%{opacity:0}4%{opacity:1}12%{opacity:1}20%{opacity:0}}"
     )
     return (
-        f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' width='240' height='24' role='img' aria-label=''>"
-        f"<style>.d{{animation:d 5s ease-in-out infinite}}@keyframes d{{0%,30%,100%{{opacity:1}}12%{{opacity:.45}}}}{STILL}</style>{body}</svg>"
+        f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {w} {h}' width='{w}' height='{h}' role='img' "
+        f"aria-label='Solar system divider: Mercury, Venus, Earth, Mars, Sun, Jupiter, Saturn, Uranus, and Neptune lighting up sequentially'>"
+        f"<defs>{''.join(defs)}</defs>"
+        f"<style>{css}@media(prefers-reduced-motion:reduce){{.sb{{animation:none!important;opacity:.92}}}}</style>{body}</svg>"
     )
 
 

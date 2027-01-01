@@ -70,7 +70,7 @@
   <img src="assets/year.svg" width="100%" alt="My last year of contributions: one isometric block per day, taller and brighter on busy days">
 </p>
 
-<p align="center"><img src="assets/divider.svg" width="200" alt=""></p>
+<p align="center"><img src="assets/divider.svg" width="760" alt="Solar system divider"></p>
 
 <h3 align="center">Build Vault</h3>
 
@@ -116,7 +116,7 @@
 </table>
 <!-- AUTO:LATEST_CODE:END -->
 
-<p align="center"><img src="assets/divider.svg" width="200" alt=""></p>
+<p align="center"><img src="assets/divider.svg" width="760" alt="Solar system divider"></p>
 
 <h3 align="center">AI and Machine Learning</h3>
 
@@ -135,7 +135,7 @@
 </table>
 <!-- AUTO:AI_PROJECTS:END -->
 
-<p align="center"><img src="assets/divider.svg" width="200" alt=""></p>
+<p align="center"><img src="assets/divider.svg" width="760" alt="Solar system divider"></p>
 
 <h3 align="center">Open Source Contributions</h3>
 
@@ -155,7 +155,7 @@
 </table>
 <!-- AUTO:PRS:END -->
 
-<p align="center"><img src="assets/divider.svg" width="200" alt=""></p>
+<p align="center"><img src="assets/divider.svg" width="760" alt="Solar system divider"></p>
 
 <h3 align="center">Languages, Frameworks, Tools</h3>
 
@@ -166,7 +166,7 @@
   </picture>
 </p>
 
-<p align="center"><img src="assets/divider.svg" width="200" alt=""></p>
+<p align="center"><img src="assets/divider.svg" width="760" alt="Solar system divider"></p>
 
 <h3 align="center">Problem Solving</h3>
 
@@ -186,7 +186,7 @@
 </table>
 <!-- AUTO:LEETCODE:END -->
 
-<p align="center"><img src="assets/divider.svg" width="200" alt=""></p>
+<p align="center"><img src="assets/divider.svg" width="760" alt="Solar system divider"></p>
 
 <p align="center"><img src="assets/tag.svg" width="340" alt="jeetchoudharidev"></p>
 
