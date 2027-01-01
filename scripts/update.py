@@ -859,7 +859,7 @@ def year_card(data):
     for i, (wk, label_m) in enumerate(badges):
         if i + 1 < len(badges) and badges[i + 1][0] - wk < 2.2:
             continue
-        bx, by = pt(wk + 1.1, 7.0)
+        bx, by = pt(min(wk + 1.1, 52.1), 7.0)
         mx, my = bx - 4.2, by + 11.8
         body += (
             f"<g transform='translate({mx:.1f} {my:.1f}) skewY(22.47)'>"
