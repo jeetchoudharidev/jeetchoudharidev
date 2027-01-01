@@ -753,56 +753,151 @@ def highlights(data):
     }
 
 
+def _cyber_bar(t):
+    """Vibrant neon cyber palette matching the cosmic frame: violet -> vivid magenta -> electric blue -> peak cyan."""
+    stops = [(0.0, "#7c3aed"), (0.38, "#f02eff"), (0.72, "#5b7cff"), (0.88, "#38bdf8"), (1.0, "#00f0ff")]
+    t = max(0.0, min(1.0, t))
+    for (a, ca), (b, cb) in zip(stops, stops[1:]):
+        if t <= b:
+            return mix(ca, cb, (t - a) / (b - a))
+    return stops[-1][1]
+
+
 def year_card(data):
-    """3D isometric contribution grid in neon purple and electric cyan."""
-    w, h, dx, dy, ox, oy = 846, 486, 13, 6.6, 114, 78
-    days, facts, run, tall = data["days"], highlights(data), data["streak"], 74
+    """3D isometric contribution deck inside cosmic neon cyber HUD frame."""
+    w, h = 846, 477
+    days, facts, run, tall = data["days"], highlights(data), data["streak"], 62.0
     most = max((d["n"] for d in days), default=1) or 1
-    body, weeks = panel(w, h, "year"), {}
+    frame_b64 = base64.b64encode((ART / "year_frame.webp").read_bytes()).decode()
+
+    # Exact bilinear corner mapping tucked cleanly inside the 1670x942 cyber deck rails
+    tl = (395.0 * w / 1670, 194.0 * h / 942)
+    bl = (224.0 * w / 1670, 288.0 * h / 942)
+    tr = (1596.0 * w / 1670, 682.0 * h / 942)
+    br = (1446.0 * w / 1670, 792.0 * h / 942)
+
+    def pt(wi, di):
+        u, v = wi / 53.0, di / 7.0
+        return (
+            (1 - u) * (1 - v) * tl[0] + u * (1 - v) * tr[0] + (1 - u) * v * bl[0] + u * v * br[0],
+            (1 - u) * (1 - v) * tl[1] + u * (1 - v) * tr[1] + (1 - u) * v * bl[1] + u * v * br[1],
+        )
+
+    defs = (
+        "<linearGradient id='deck' x1='0' y1='0' x2='1' y2='1'>"
+        "<stop offset='0%' stop-color='#08061c'/><stop offset='55%' stop-color='#080a26'/><stop offset='100%' stop-color='#070f32'/></linearGradient>"
+        "<filter id='capglow' x='-35%' y='-35%' width='170%' height='170%'><feGaussianBlur stdDeviation='1.7' result='b'/>"
+        "<feMerge><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter>"
+    )
+
+    body = f"<image x='0' y='0' width='{w}' height='{h}' href='data:image/webp;base64,{frame_b64}'/>"
+
+    # Cover baked grid deck cleanly with crisp dark cyber floor + subtle grid lines
+    p_tl, p_tr, p_br, p_bl = pt(-0.15, -0.15), pt(53.15, -0.15), pt(53.15, 7.15), pt(-0.15, 7.15)
+    body += (
+        f"<polygon points='{p_tl[0]:.1f},{p_tl[1]:.1f} {p_tr[0]:.1f},{p_tr[1]:.1f} {p_br[0]:.1f},{p_br[1]:.1f} {p_bl[0]:.1f},{p_bl[1]:.1f}' "
+        f"fill='url(#deck)' stroke='#3b82f6' stroke-opacity='.45' stroke-width='0.9'/>"
+        f"<path d='M{p_tl[0]:.1f} {p_tl[1]:.1f}L{p_tr[0]:.1f} {p_tr[1]:.1f}' stroke='#60a5fa' stroke-width='1.5' stroke-opacity='.85' fill='none'/>"
+        f"<path d='M{p_bl[0]:.1f} {p_bl[1]:.1f}L{p_br[0]:.1f} {p_br[1]:.1f}' stroke='url(#neon)' stroke-width='1.3' stroke-opacity='.8' fill='none'/>"
+    )
+    grid_paths = []
+    for wi in range(54):
+        a, b = pt(wi, 0), pt(wi, 7)
+        grid_paths.append(f"M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}")
+    for di in range(8):
+        a, b = pt(0, di), pt(53, di)
+        grid_paths.append(f"M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}")
+    body += f"<path d='{''.join(grid_paths)}' stroke='#1f2c75' stroke-width='0.65' fill='none'/>"
+
+    # Build weeks lookup and render bars back-to-front (week 0..52, day 0..6)
+    weeks = {}
     for d in days:
         weeks.setdefault(d["week"], []).append(d)
     for week, group in weeks.items():
         group += [{"n": 0, "day": dw} for dw in range(7) if dw not in {d["day"] for d in group}]
+
     for week, group in sorted(weeks.items()):
         out = ""
-        for d in sorted(group, key=lambda d: d["day"]):
-            x, y = ox + (week - d["day"]) * dx, oy + (week + d["day"]) * dy
-            if d["n"]:
-                t = math.sqrt(d["n"] / most)
-                up, face = 5 + t * tall, cyber(t)
-                left, right = mix(face, "#31105f", 0.55), mix(face, "#0e1033", 0.72)
-            else:
-                r = min(math.hypot((week - c) / 2.3, (d["day"] - side) / 2.4) for k in range(-1, 14) for c, side in ((k * 5, 6 * (k % 2)),))
-                up, face = 3, "#141129" if r < 1 else "#1f1a3f"
-                left, right = mix(face, "#000000", 0.42), mix(face, "#000000", 0.62)
-            a, b, y = dx * 0.9, dy * 0.9, y - up
+        for d in sorted(group, key=lambda item: item["day"]):
+            dw = d["day"]
+            if not d["n"]:
+                continue
+            pad = 0.13
+            q00 = pt(week + pad, dw + pad)
+            q10 = pt(week + 1 - pad, dw + pad)
+            q11 = pt(week + 1 - pad, dw + 1 - pad)
+            q01 = pt(week + pad, dw + 1 - pad)
+            t = math.sqrt(d["n"] / most)
+            up = 5.5 + t * tall
+            col = _cyber_bar(t)
+            top_col = mix(col, "#ffffff", 0.65)
+            left_col = col
+            right_col = mix(col, "#1e1b6b", 0.36) if t < 0.85 else mix(col, "#0369a1", 0.35)
+            s_tl, s_tr = pt(week + 0.05, dw + 0.05), pt(week + 0.95, dw + 0.05)
+            s_br, s_bl = pt(week + 0.95, dw + 0.95), pt(week + 0.05, dw + 0.95)
             out += (
-                f"<path d='M{x - a:.1f} {y:.1f}v{up:.1f}l{a:.1f} {b:.1f}v-{up:.1f}z' fill='{left}'/>"
-                f"<path d='M{x + a:.1f} {y:.1f}v{up:.1f}l-{a:.1f} {b:.1f}v-{up:.1f}z' fill='{right}'/>"
-                f"<path d='M{x:.1f} {y - b:.1f}l{a:.1f} {b:.1f}l-{a:.1f} {b:.1f}l-{a:.1f} -{b:.1f}z' fill='{face}'/>"
+                f"<polygon points='{s_tl[0]:.1f},{s_tl[1]:.1f} {s_tr[0]:.1f},{s_tr[1]:.1f} "
+                f"{s_br[0]:.1f},{s_br[1]:.1f} {s_bl[0]:.1f},{s_bl[1]:.1f}' "
+                f"fill='#040310' stroke='{col}' stroke-opacity='{0.42 + 0.4 * t:.2f}' stroke-width='0.7'/>"
+                f"<polygon points='{q01[0]:.1f},{q01[1]:.1f} {q11[0]:.1f},{q11[1]:.1f} "
+                f"{q11[0]:.1f},{q11[1] - up:.1f} {q01[0]:.1f},{q01[1] - up:.1f}' fill='{left_col}'/>"
+                f"<polygon points='{q11[0]:.1f},{q11[1]:.1f} {q10[0]:.1f},{q10[1]:.1f} "
+                f"{q10[0]:.1f},{q10[1] - up:.1f} {q11[0]:.1f},{q11[1] - up:.1f}' fill='{right_col}'/>"
+                f"<polygon points='{q00[0]:.1f},{q00[1] - up:.1f} {q10[0]:.1f},{q10[1] - up:.1f} "
+                f"{q11[0]:.1f},{q11[1] - up:.1f} {q01[0]:.1f},{q01[1] - up:.1f}' "
+                f"fill='{top_col}' stroke='#ffffff' stroke-opacity='0.75' stroke-width='0.6' filter='url(#capglow)'/>"
             )
-        body += f"<g class='w' style='animation-delay:{week * 0.11 - 9:.2f}s'>{out}</g>"
-    seen = set()
+        if out:
+            body += f"<g class='w' style='animation-delay:{week * 0.11 - 9:.2f}s'>{out}</g>"
+
+    # Dynamic sheared cyber-hex month pills (Jan..Dec) centered neatly on front skirt
+    seen, badges = set(), []
     for d in days:
         if d["day"] == 0 and int(d["date"][8:]) <= 7 and d["date"][:7] not in seen:
             seen.add(d["date"][:7])
-            body += text(ox + (d["week"] - 7) * dx - 4, oy + (d["week"] + 7) * dy + 14, f"{day(d['date']):%b}", 12.5, 500, MUTED, "end")
-    x = 512
-    body += text(x, 50, "My year in code", 24, 700, VIOLET)
-    body += text(x, 74, "One block is one day. Busy days rise and glow.", 13.5, 500, MUTED)
-    for i, (value, name) in enumerate(((facts["active"], "days active" if facts["active"] != 1 else "day active"), (facts["weekday"], "is my busiest day"))):
-        y = 110 + i * 27
-        body += text(x, y, value, 18, 700, CREAM) + text(x + width(value, 18, 700) + 8, y, name, 15, 500, MUTED)
-    for y, title, lines in (
-        (322, "Contribution streaks", (("flame", f"Current streak {many(run['now'], 'day')}"), ("star", f"Best streak {many(run['best'], 'day')}"))),
-        (412, "Contributions per day", (("up", f"Highest in a day *{facts['best']}*"), ("commit", f"Average per day *{facts['average']:.1f}*"))),
-    ):
-        body += text(28, y, title, 17, 700, CYAN) + "".join(fact(sign, 28, y + 27 + i * 25, line) for i, (sign, line) in enumerate(lines))
-    css = ".w{animation:w 7s ease-in-out infinite}@keyframes w{0%,38%,100%{transform:translateY(0)}19%{transform:translateY(-4px)}}"
+            badges.append((d["week"], f"{day(d['date']):%b}"))
+    for i, (wk, label_m) in enumerate(badges):
+        if i + 1 < len(badges) and badges[i + 1][0] - wk < 2.2:
+            continue
+        bx, by = pt(wk + 1.1, 7.0)
+        mx, my = bx - 4.2, by + 11.8
+        body += (
+            f"<g transform='translate({mx:.1f} {my:.1f}) skewY(22.47)'>"
+            f"<polygon points='-16,-5.2 -12,-9.5 12,-9.5 16,-5.2 16,5.2 12,9.5 -12,9.5 -16,5.2' "
+            f"fill='#060618' stroke='url(#neon)' stroke-width='1.1' stroke-opacity='.92'/>"
+            f"<text x='0' y='3.6' font-size='10.8' font-weight='700' fill='{CREAM}' text-anchor='middle'>{label_m}</text></g>"
+        )
+
+    # Dynamic HUD statistics in Top-Right and Bottom-Left cyber cards
+    tx = 524.0
+    active_lbl = "days active" if facts["active"] != 1 else "day active"
+    act_s = short(facts["active"])
+    body += (
+        text(tx, 152.5, act_s, 15.5, 700, CREAM)
+        + text(tx + width(act_s, 15.5, 700) + 7, 152.5, active_lbl, 12.8, 500, "#f1f5f9")
+        + text(tx, 176.0, facts["weekday"], 15.5, 700, CREAM)
+        + text(tx + width(facts["weekday"], 15.5, 700) + 7, 176.0, "is my busiest day", 12.8, 500, "#f1f5f9")
+    )
+
+    bx_hud = 104.0
+    hud_rows = [
+        (312.5, "Current streak", short(run["now"]), "day" if run["now"] == 1 else "days"),
+        (336.5, "Best streak", short(run["best"]), "day" if run["best"] == 1 else "days"),
+        (399.0, "Highest in a day", short(facts["best"]), ""),
+        (424.5, "Average per day", f"{facts['average']:.1f}", ""),
+    ]
+    for ry, lbl_txt, val_txt, suffix in hud_rows:
+        p1 = text(bx_hud, ry, lbl_txt, 12.5, 500, "#f1f5f9")
+        vx = bx_hud + width(lbl_txt, 12.5, 500) + 5.5
+        p2 = text(vx, ry, val_txt, 14.5, 700, CREAM)
+        p3 = text(vx + width(val_txt, 14.5, 700) + 5.5, ry, suffix, 12.5, 500, "#f1f5f9") if suffix else ""
+        body += p1 + p2 + p3
+
+    css = ".w{animation:w 7s ease-in-out infinite}@keyframes w{0%,38%,100%{transform:translateY(0)}19%{transform:translateY(-3.5px)}}"
     return svg(
         w, h,
         f"{data['total']} contributions in the last year. {facts['active']} days active, best streak {run['best']} days, busiest on {facts['weekday']}s.",
-        body, css,
+        body, css, defs,
     )
 
 
