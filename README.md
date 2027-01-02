@@ -169,11 +169,11 @@
 
 <table align="center">
   <tr><th>Recent Accepted Question</th><th>Lang</th><th>Solved</th></tr>
+  <tr><td><a href="https://leetcode.com/problems/second-largest-digit-in-a-string/">Second Largest Digit in a String</a></td><td><code>C++</code></td><td><code>2027-01-02</code></td></tr>
   <tr><td><a href="https://leetcode.com/problems/search-insert-position/">Search Insert Position</a></td><td><code>C++</code></td><td><code>2027-01-01</code></td></tr>
   <tr><td><a href="https://leetcode.com/problems/binary-search/">Binary Search</a></td><td><code>C++</code></td><td><code>2027-01-01</code></td></tr>
   <tr><td><a href="https://leetcode.com/problems/first-bad-version/">First Bad Version</a></td><td><code>C++</code></td><td><code>2027-01-01</code></td></tr>
   <tr><td><a href="https://leetcode.com/problems/find-center-of-star-graph/">Find Center of Star Graph</a></td><td><code>C++</code></td><td><code>2026-12-31</code></td></tr>
-  <tr><td><a href="https://leetcode.com/problems/kth-distinct-string-in-an-array/">Kth Distinct String in an Array</a></td><td><code>C++</code></td><td><code>2026-12-30</code></td></tr>
 </table>
 <!-- AUTO:LEETCODE:END -->
 
