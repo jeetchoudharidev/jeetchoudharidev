@@ -100,11 +100,11 @@
 <!-- AUTO:LATEST_CODE:START -->
 <table align="center">
   <tr><th>Repository</th><th>Focus</th><th>Lang</th><th>Updated</th></tr>
+  <tr><td><a href="https://github.com/jeetchoudharidev/MuleTrace-India">MuleTrace-India</a> (<a href="https://muletraceskyline.centralindia.cloudapp.azure.com/login?next=%2Fconsole">live</a>)</td><td>MuleTrace India is an autonomous, multi-bank financial crime investigation platform designed for Indian payment rails (UPI, IMPS, and ATM).</td><td>Python</td><td><code>2027-01-01</code></td></tr>
   <tr><td><a href="https://github.com/jeetchoudharidev/FieldProofAI">FieldProofAI</a></td><td>Active software build</td><td>Multi</td><td><code>2026-12-26</code></td></tr>
   <tr><td><a href="https://github.com/jeetchoudharidev/cloud-incident-tracker">cloud-incident-tracker</a></td><td>Cloud outage lifecycle &amp; telemetry</td><td>JavaScript</td><td><code>2026-12-21</code></td></tr>
   <tr><td><a href="https://github.com/jeetchoudharidev/wallet-risk-scorer">wallet-risk-scorer</a></td><td>AI/ML-Based Wallet Risk Scoring Engine</td><td>Python</td><td><code>2026-12-17</code></td></tr>
   <tr><td><a href="https://github.com/jeetchoudharidev/DSA-GPT">DSA-GPT</a></td><td>Compiler-verified DSA reasoning</td><td>Python</td><td><code>2026-12-16</code></td></tr>
-  <tr><td><a href="https://github.com/jeetchoudharidev/doc-extracter">doc-extracter</a></td><td>extract information form the provided document</td><td>Python</td><td><code>2026-11-21</code></td></tr>
 </table>
 <!-- AUTO:LATEST_CODE:END -->
 
